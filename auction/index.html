@@ -383,6 +383,7 @@ html:root[data-ev] .tvbox{background:var(--tv2)}
 .tv .stage.psplit .prow{grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)!important;align-content:stretch!important;row-gap:0!important;padding-bottom:6px}.tv .stage.psplit .prow .team-logo.playin{grid-row:1/-1!important}.tv .stage.psplit .prow .pn{grid-row:2!important;align-self:center!important}.tv .stage.psplit .prow .pk{grid-row:2!important}.tv .stage.psplit .prow .pi{grid-row:3!important;align-self:start;margin-top:-3px}
 .tv .stage.bunst .mem{display:none!important}.tv .grp-title.bun{gap:26px}.tv[data-ev="mm"] .stage.bunst .lot:not(.two){font-size:50px}.tv .blist{display:grid;grid-template-columns:auto auto;column-gap:12px;row-gap:1px;font:600 18px/1.22 var(--ui)}.tv .blist .br{display:contents}.tv .blist i{font-style:normal;color:var(--tvmut);text-align:right;font-variant-numeric:tabular-nums}.tv .blist span{white-space:nowrap;color:var(--tvfg)}
 .tv .res .gl{grid-template-columns:var(--glt,minmax(0,1fr) auto auto auto)!important;column-gap:.7em!important}.tv .res .gl i,.tv .res .gl b,.tv .res .gl em{text-align:right;white-space:nowrap}.tv .res .bs2{grid-template-columns:var(--sct,repeat(5,auto))!important}
+.tv .sl .r .dd.two,.tv .sl .r .dd.three{width:calc(100% + 70px)!important}
 </style>
 
 <div class="top"><h1>Oak Street <span>Auction Night</span></h1><select id="evsel" class="evtop" aria-label="Auction"><option value="masters">Masters (56 lots)</option><option value="pga">PGA Championship (65 lots)</option><option value="usopen">U.S. Open (65 lots)</option><option value="open">The Open (66 lots)</option><option value="nfl">NFL Playoffs (14 teams)</option><option value="mm">March Madness (52 lots)</option></select><p><a href="/" style="color:inherit;text-decoration:none">Oak Street Auctions</a><br><span id="netSt" class="netst" hidden>Offline · still saving</span><span id="pracLbl">Practice: 2026 lots</span></p></div>
@@ -651,11 +652,12 @@ function fitBoard(){const tv=$("#tv");if(!tv)return;const c=tv.querySelector(".s
   if(SX){tv.style.removeProperty("--fs");let fs=Math.min(cur()*.62,26);const sf=v=>tv.style.setProperty("--fs",v+"px");sf(fs);for(let k=0;k<60&&fs>11&&fit();k++){fs-=.5;sf(fs)}return}
   for(let k=0;k<60&&cur()>12&&fit();k++)set(cur()-0.5)}
 /* keep the line under the lot name (group golfers, team info) on one line: shrink it slightly instead of wrapping */
+function fitDD(){document.querySelectorAll("#tv .sl .r .dd span").forEach(e=>{e.style.fontSize="";if(e.scrollWidth<=e.clientWidth+1)return;const f0=parseFloat(getComputedStyle(e).fontSize);let f=f0;while(f>f0*.78&&e.scrollWidth>e.clientWidth+1){f-=.5;e.style.fontSize=f+"px"}})}
 function fitLot(){const l=document.querySelector("#tv .stage .lot");if(!l)return;l.style.fontSize="";const f0=parseFloat(getComputedStyle(l).fontSize);let f=f0;while(f>f0*.7&&l.scrollWidth>l.clientWidth+1){f-=1;l.style.fontSize=f+"px"}}
 function fitMem(){const m=document.querySelector("#tv .stage .mem");if(!m)return;m.style.whiteSpace="nowrap";m.style.fontSize="";
   if(m.scrollWidth<=m.clientWidth)return;let p=100;while(p>62&&m.scrollWidth>m.clientWidth){p-=2;m.style.fontSize=p+"%"}
   if(m.scrollWidth>m.clientWidth){m.style.whiteSpace="";m.style.fontSize=""}}
-{const _dt=drawTV;drawTV=function(){const r=_dt.apply(this,arguments);try{fitBoard()}catch(e){}try{fitLot()}catch(e){}try{fitMem()}catch(e){}try{fixHang()}catch(e){}return r}}
+{const _dt=drawTV;drawTV=function(){const r=_dt.apply(this,arguments);try{fitBoard()}catch(e){}try{fitDD()}catch(e){}try{fitLot()}catch(e){}try{fitMem()}catch(e){}try{fixHang()}catch(e){}return r}}
 /* letters that hang past the left edge in serif fonts (Caslon's J): indent by the overhang so names line up */
 const HANGC=document.createElement("canvas").getContext("2d");
 function fixHang(){document.querySelectorAll("#cLot, #tv .stage .lot").forEach(el=>{el.style.textIndent="";const t=(el.textContent||"").trim();if(!t)return;
