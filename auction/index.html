@@ -370,6 +370,7 @@ html:root[data-ev] .tvbox{background:var(--tv2)}
 .tv[data-ev="mm"] .secs .r.hasdd{position:relative;z-index:3;overflow:visible!important}.tv[data-ev="mm"] .secs,.tv[data-ev="mm"] .secs .sc{overflow:visible!important}
 
 .tv[data-ev="mm"] .sl .r .dd span,.tv[data-ev="mm"] .secs .r .dd span{font-size:calc(var(--fs,20px)*.85)!important;line-height:1.45!important}
+.tv[data-ev="mm"] .secs .r:has(.pair){height:var(--rh,31px)!important;flex-basis:var(--rh,31px)!important}.tv[data-ev="mm"] .secs .r .pair{font-size:.82em!important;line-height:1.06!important}
 </style>
 
 <div class="top"><h1>Oak Street <span>Auction Night</span></h1><select id="evsel" class="evtop" aria-label="Auction"><option value="masters">Masters (56 lots)</option><option value="pga">PGA Championship (65 lots)</option><option value="usopen">U.S. Open (65 lots)</option><option value="open">The Open (66 lots)</option><option value="nfl">NFL Playoffs (14 teams)</option><option value="mm">March Madness (52 lots)</option></select><p><a href="/" style="color:inherit;text-decoration:none">Oak Street Auctions</a><br><span id="netSt" class="netst" hidden>Offline · still saving</span><span id="pracLbl">Practice: 2026 lots</span></p></div>
@@ -621,7 +622,7 @@ function drawTV(n,pot0){const tv=$("#tv");tv.dataset.ev=EK;document.documentElem
 /* Board text as big as the screen allows: grow row height until the longest column fills the space */
 function fitBoard(){const tv=$("#tv");if(!tv)return;const c=tv.querySelector(".sl .cols")||(tv.dataset.ev==="mm"&&tv.querySelector(".secs"));if(!c)return;const SX=c.classList.contains("secs");
   tv.style.setProperty("--rh","21px");const cc=[...c.querySelectorAll(".cc,.sc")];if(!cc.length)return;
-  const rows=Math.max(...cc.map(x=>[...x.querySelectorAll(":scope>.r")].reduce((t,r)=>t+(SX&&r.querySelector(".pair")?1.6:1),0)));if(!rows)return;
+  const rows=Math.max(...cc.map(x=>[...x.querySelectorAll(":scope>.r")].reduce((t,r)=>t+(SX&&r.querySelector(".pair")?1:1),0)));if(!rows)return;
   const sh=SX?((cc[0].querySelector(".sh")||{}).offsetHeight||0)+4:0;const avail=c.clientHeight-sh;const rh=Math.max(19,Math.min(SX?46:34,Math.floor(avail/rows*4)/4));
   tv.style.setProperty("--rh",rh+"px");
   const cur=()=>parseFloat(tv.style.getPropertyValue("--rh")),set=v=>tv.style.setProperty("--rh",v+"px");
