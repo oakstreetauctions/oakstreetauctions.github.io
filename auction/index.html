@@ -637,7 +637,7 @@ function fitBoard(){const tv=$("#tv");if(!tv)return;const c=tv.querySelector(".s
   if(SX){tv.style.removeProperty("--fs");let fs=Math.min(cur()*.62,26);const sf=v=>tv.style.setProperty("--fs",v+"px");sf(fs);for(let k=0;k<60&&fs>11&&fit();k++){fs-=.5;sf(fs)}return}
   for(let k=0;k<60&&cur()>12&&fit();k++)set(cur()-0.5)}
 /* keep the line under the lot name (group golfers, team info) on one line: shrink it slightly instead of wrapping */
-function fitLot(){const l=document.querySelector("#tv .stage .lot");if(!l)return;l.style.fontSize="";let p=100;while(p>78&&l.scrollWidth>l.clientWidth+1){p-=2;l.style.fontSize=p+"%"}}
+function fitLot(){const l=document.querySelector("#tv .stage .lot");if(!l)return;l.style.fontSize="";const f0=parseFloat(getComputedStyle(l).fontSize);let f=f0;while(f>f0*.78&&l.scrollWidth>l.clientWidth+1){f-=1;l.style.fontSize=f+"px"}}
 function fitMem(){const m=document.querySelector("#tv .stage .mem");if(!m)return;m.style.whiteSpace="nowrap";m.style.fontSize="";
   if(m.scrollWidth<=m.clientWidth)return;let p=100;while(p>62&&m.scrollWidth>m.clientWidth){p-=2;m.style.fontSize=p+"%"}
   if(m.scrollWidth>m.clientWidth){m.style.whiteSpace="";m.style.fontSize=""}}
