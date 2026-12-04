@@ -637,10 +637,11 @@ function fitBoard(){const tv=$("#tv");if(!tv)return;const c=tv.querySelector(".s
   if(SX){tv.style.removeProperty("--fs");let fs=Math.min(cur()*.62,26);const sf=v=>tv.style.setProperty("--fs",v+"px");sf(fs);for(let k=0;k<60&&fs>11&&fit();k++){fs-=.5;sf(fs)}return}
   for(let k=0;k<60&&cur()>12&&fit();k++)set(cur()-0.5)}
 /* keep the line under the lot name (group golfers, team info) on one line: shrink it slightly instead of wrapping */
+function fitLot(){const l=document.querySelector("#tv .stage .lot");if(!l)return;l.style.fontSize="";let p=100;while(p>78&&l.scrollWidth>l.clientWidth+1){p-=2;l.style.fontSize=p+"%"}}
 function fitMem(){const m=document.querySelector("#tv .stage .mem");if(!m)return;m.style.whiteSpace="nowrap";m.style.fontSize="";
   if(m.scrollWidth<=m.clientWidth)return;let p=100;while(p>62&&m.scrollWidth>m.clientWidth){p-=2;m.style.fontSize=p+"%"}
   if(m.scrollWidth>m.clientWidth){m.style.whiteSpace="";m.style.fontSize=""}}
-{const _dt=drawTV;drawTV=function(){const r=_dt.apply(this,arguments);try{fitBoard()}catch(e){}try{fitMem()}catch(e){}try{fixHang()}catch(e){}return r}}
+{const _dt=drawTV;drawTV=function(){const r=_dt.apply(this,arguments);try{fitBoard()}catch(e){}try{fitLot()}catch(e){}try{fitMem()}catch(e){}try{fixHang()}catch(e){}return r}}
 /* letters that hang past the left edge in serif fonts (Caslon's J): indent by the overhang so names line up */
 const HANGC=document.createElement("canvas").getContext("2d");
 function fixHang(){document.querySelectorAll("#cLot, #tv .stage .lot").forEach(el=>{el.style.textIndent="";const t=(el.textContent||"").trim();if(!t)return;
