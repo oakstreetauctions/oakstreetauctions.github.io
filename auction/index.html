@@ -555,7 +555,7 @@ function ncaaNameKeys(name){
  return [...new Set(forms.map(parts=>parts.join("")))];
 }
 function ncaaNeedsOutline(name){return ncaaNameKeys(name).includes("michiganstate");}
-function ncaaNeedsThinOutline(name){return ncaaNameKeys(name).some(key=>["saintmarys","highpoint","iowa","texas","indiana","grandcanyon","virginia","sandiegost","baylor","westvirginia"].includes(key));}
+function ncaaNeedsThinOutline(name){return ncaaNameKeys(name).some(key=>["saintmarys","highpoint","iowa","texas","indiana","grandcanyon","virginia","sandiegost","baylor","westvirginia","stjohns","saintjohns"].includes(key));}
 function ncaaNeedsLightLogo(name){return ncaaNameKeys(name).some(key=>NCAA_LIGHT_LOGOS.has(key));}
 function ncaaLogoFor(name){
  for(const candidate of ncaaNameKeys(name)){const logo=NCAA_LOGOS[candidate];if(logo)return logo;}
