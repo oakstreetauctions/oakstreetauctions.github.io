@@ -542,7 +542,7 @@ const NFL_LOGOS={"Arizona Cardinals":"ari","Atlanta Falcons":"atl","Baltimore Ra
 const NCAA_LOGOS=Object.create(null);
 let NCAA_LOGOS_LOADING=false,NCAA_LOGOS_READY=false;
 const NCAA_KEY=s=>String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
-const NCAA_LIGHT_LOGOS=new Set(["Duke","UCLA","TCU","Clemson","Texas A&M","Alabama","Virginia","Tennessee","St John's","Utah State","Ohio State"].map(NCAA_KEY));
+const NCAA_LIGHT_LOGOS=new Set(["Duke","UCLA","TCU","Clemson","Texas A&M","Alabama","Tennessee","Utah State","Ohio State"].map(NCAA_KEY));
 function ncaaNameKeys(name){
  const words=String(name||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().match(/[a-z0-9]+/g)||[];
  if(!words.length)return [];
