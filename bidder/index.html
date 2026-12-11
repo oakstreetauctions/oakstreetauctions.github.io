@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bidder profile · Oak Street Auctions</title>
+<meta name="description" content="Every Oak Street Auctions purchase for one bidder: golf majors, March Madness and the NFL playoffs.">
+<meta name="theme-color" content="#0b2a1e">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ec;--card:#fff;--fg:#1c2a21;--mut:#6d7468;--line:#e6e2d4;--row:#faf9f4;--green:#006747;--deep:#0b2a1e;--gold:#d9b54a;--pos:#0d7a47;--neg:#c8102e;--grid:#ece8dc;
+  --shadow:0 1px 2px rgba(28,42,33,.06),0 8px 24px rgba(28,42,33,.06);--serif:"Libre Caslon Text",Georgia,serif;--ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --golf:#006747;--mm:#009cde;--nfl:#d50a0a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a110d;--card:#121b16;--fg:#eef1ea;--mut:#9aa396;--line:#243029;--row:#16201a;--green:#4fb98a;--pos:#5fca98;--neg:#ff7a72;--grid:#1d2822;--shadow:none;--golf:#3fae7f}}
+:root[data-theme="dark"]{--bg:#0a110d;--card:#121b16;--fg:#eef1ea;--mut:#9aa396;--line:#243029;--row:#16201a;--green:#4fb98a;--pos:#5fca98;--neg:#ff7a72;--grid:#1d2822;--shadow:none;--golf:#3fae7f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.45 var(--ui);-webkit-font-smoothing:antialiased;font-variant-ligatures:no-common-ligatures;font-feature-settings:"liga" 0,"dlig" 0}
+a{color:inherit}
+.top{background:#0b2a1e;color:#fff;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 16px;border-bottom:3px solid var(--gold)}
+.top .cr{width:46px;height:46px;margin:0 auto;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 13px var(--serif);letter-spacing:.08em;color:var(--gold);text-decoration:none}
+.top h1{margin:8px 0 0;font:400 22px/1.2 var(--serif);letter-spacing:.06em}
+.top h1 a{text-decoration:none}
+@media(min-width:700px){.top{padding-top:26px;padding-bottom:22px}.top .cr{width:54px;height:54px;font-size:15px}.top h1{font-size:28px}}
+main{max-width:980px;margin:16px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.back{display:inline-block;margin:4px 2px 12px;font:600 13px var(--ui);color:var(--green);text-decoration:none}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:40px 2px 14px;flex-wrap:wrap}
+.sec h2{margin:0;font:400 26px/1.1 var(--serif)}
+.sec span{font:600 10.5px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.tag{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:22px;padding:0 6px;border-radius:4px;font:700 11px var(--ui);letter-spacing:.04em;flex:none}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+/* hero */
+.hero{display:flex;align-items:center;gap:18px;padding:22px;border-top:3px solid var(--gold)}
+.hero .tag{min-width:58px;height:42px;font-size:18px;border-radius:7px}
+.hero .who{flex:1;min-width:0}
+.hero h2{margin:0;font:400 32px/1.1 var(--serif);overflow-wrap:anywhere}
+.hero p{margin:6px 0 0;font:13.5px var(--ui);color:var(--mut)}
+.hero p b{color:var(--fg);font-weight:600}
+.share{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:9px 14px;font:600 13px var(--ui);cursor:pointer}
+.share:hover{background:var(--row)}
+@media(max-width:560px){.hero{flex-wrap:wrap;padding:18px;gap:14px}.hero h2{font-size:26px}.share{width:100%}}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.nums div{padding:18px 16px;border-left:1px solid var(--line);min-width:0}
+.nums div:nth-child(4n+1){border-left:0}.nums div:nth-child(n+5){border-top:1px solid var(--line)}
+.nums strong{display:block;font:400 30px/1.1 var(--serif);white-space:nowrap}
+.nums small{font:600 10.5px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.nums em{display:block;font:normal 12px var(--ui);color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{border-left:1px solid var(--line)!important}.nums div:nth-child(2n+1){border-left:0!important}.nums div:nth-child(n+3){border-top:1px solid var(--line)}.nums strong{font-size:25px}}
+/* by sport */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+.sp{padding:18px 20px;border-top:3px solid var(--c)}
+.sp h3{margin:0;display:flex;align-items:center;gap:8px;font:600 12px var(--ui);letter-spacing:.14em;text-transform:uppercase}
+.sp h3 i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.sp .net{font:400 34px/1.1 var(--serif);margin:10px 0 12px}
+.sp dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:0}
+.sp dt{font:600 9.5px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sp dd{margin:2px 0 0;font:600 14px var(--ui);font-variant-numeric:tabular-nums}
+.sp.none{opacity:.55}.sp.none .net{font-size:18px;color:var(--mut)}
+.sp a{display:inline-block;margin-top:14px;font:600 12.5px var(--ui);color:var(--green);text-decoration:none}
+/* highlights */
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hl{grid-template-columns:1fr}}
+.h{padding:16px 18px;min-width:0}
+.h small{display:block;font:600 10px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.h strong{display:block;font:400 21px/1.2 var(--serif);margin:6px 0 4px;overflow-wrap:anywhere}
+.h p{margin:0;font:13px var(--ui);color:var(--mut)}
+.h p b{font-weight:600}
+.h .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.tl li{font:13px var(--ui);display:flex;gap:6px;align-items:baseline}.tl li b{font-weight:600}
+/* chart */
+.ch{padding:18px 18px 10px}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font:12.5px var(--ui);color:var(--mut);margin:0 0 6px}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--pos)}
+.lg i.n{background:var(--neg)}.lg i.l{height:2px;width:16px;border-radius:2px;background:var(--fg)}
+.cw{position:relative}
+.cw svg{display:block;width:100%;height:auto;overflow:visible}
+.cw text{font:500 11px var(--ui);fill:var(--mut)}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:12.5px var(--ui);box-shadow:0 6px 20px rgba(0,0,0,.14);min-width:150px;transform:translate(-50%,-100%);margin-top:-10px;z-index:3}
+.tip b{display:block;font:600 13px var(--ui);margin-bottom:4px}
+.tip div{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.tip div span{color:var(--mut)}
+.tbl{margin-top:10px;font:12.5px var(--ui)}.tbl summary{cursor:pointer;color:var(--green);font-weight:600;padding:6px 0}
+.tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:6px}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font:600 10px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+/* purchases */
+.flt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 2px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:6px 12px;font:600 12.5px var(--ui);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#0a110d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#0a110d}}
+.sel{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 10px;font:600 12.5px var(--ui)}
+.flt .sp2{flex:1}
+.pl{overflow:hidden}
+.pl table{width:100%;border-collapse:collapse;table-layout:fixed;font:500 13.5px var(--ui);font-variant-numeric:tabular-nums}
+.pl th{font:600 10px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-align:right;padding:11px 12px;border-bottom:1px solid var(--line)}
+.pl th:first-child{text-align:left}
+.pl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.pl td:first-child{text-align:left}
+.pl col.m{width:92px}.pl col.n{width:100px}
+.pl .ev td{background:var(--row);padding:9px 12px;font:600 12.5px var(--ui)}
+.pl .ev td:first-child>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pl .ev i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.pl .ev small{font:500 12px var(--ui);color:var(--mut)}
+.pl .lot{font-weight:600;overflow-wrap:anywhere}
+.pl .lot .cup{font-size:12px;margin-left:4px}
+.pl .d{display:block;font:12px var(--ui);color:var(--mut);margin-top:1px}
+.pl .pw{display:none}
+.pl .nt{font-weight:700}
+.pl .empty td{text-align:center;color:var(--mut);padding:26px}
+.pl td.nt,.pl .ev td:last-child{white-space:nowrap}
+@media(max-width:560px){.pl table{table-layout:auto}.pl colgroup{display:none}.pl .hm{display:none}.pl .pw{display:block;font:12px var(--ui);color:var(--mut);margin-top:1px}.pl td:last-child,.pl th:last-child{width:1%;padding-left:6px}}
+.morep{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--green);font:600 13px var(--ui);padding:13px;cursor:pointer}
+/* picker */
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pk a{display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;font:600 14px var(--ui)}
+.pk a span.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk a em{font:normal 600 13px var(--ui);font-variant-numeric:tabular-nums}
+.pk a:hover{background:var(--row)}
+.note{font:12.5px var(--ui);color:var(--mut);margin:10px 2px 0}
+footer{max-width:948px;margin:36px 16px 0;padding:26px 0 calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:13px var(--ui);color:var(--mut)}
+footer b{font:400 italic 16px var(--serif);color:var(--fg)}footer nav{display:flex;gap:16px;flex-wrap:wrap}footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
+@media(min-width:980px){footer{margin-left:auto;margin-right:auto}}
+</style>
+<script src="/summary.js"></script>
+<script src="x.js"></script>
+<script src="profiles.js"></script>
+</head>
+<body>
+<header class="top"><a class="cr" href="/" aria-label="Oak Street Auctions home">OSA</a><h1><a href="/">Oak Street Auctions</a></h1></header>
+<main id="main"></main>
+<footer><b>Oak Street Auctions</b><nav><a href="/">Home</a><a href="/majors/">Golf</a><a href="/march-madness/">March Madness</a><a href="/nfl/">NFL Playoffs</a></nav></footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fm=n=>"$"+Math.round(Math.abs(n)).toLocaleString(),sg=n=>{n=Math.round(n);return(n<0?"−":n>0?"+":"")+fm(n)},cl=n=>Math.round(n)>0?"pos":Math.round(n)<0?"neg":"";
+const SPN={golf:"Golf",mm:"March Madness",nfl:"NFL Playoffs"},SPU={golf:"/majors/",mm:"/march-madness/",nfl:"/nfl/"},SPC={golf:"var(--golf)",mm:"var(--mm)",nfl:"var(--nfl)"};
+const ORD=["golf","mm","nfl"];
+const PHONE=()=>matchMedia("(max-width:560px)").matches;
+let DATA=null,LOOK={},ST={sp:"all",yr:"all",sort:"new",all:false};
+const NAME=(()=>{try{return new URLSearchParams(location.search).get("n")||""}catch(e){return""}})();
+
+function loadLook(){const O=window.OSA||{};LOOK=Object.assign({},O.look||{});
+  try{const c=JSON.parse(localStorage.getItem("osa-summary")||"null");if(c&&c.d&&c.d.look)Object.assign(LOOK,c.d.look)}catch(e){}}
+const tag=(n,cls)=>{const l=LOOK[n];return l?`<span class="tag${cls?" "+cls:""}" style="background:${l[1]};color:${l[2]}">${esc(l[0])}</span>`:`<span class="tag${cls?" "+cls:""}" style="background:var(--line)">${esc(n.split(". ").map(s=>s[0]).reverse().join(""))}</span>`};
+const plink=n=>"/bidder/?n="+encodeURIComponent(n);
+
+/* ---------- data ---------- */
+function prep(raw){const E={};raw.E.forEach(e=>E[e[0]]={id:e[0],sp:e[1],y:e[2],name:e[3],mo:e[4],pot:e[5],key:e[2]*100+e[4]});
+  const R=raw.R.filter(r=>E[r[0]]).map(r=>({e:E[r[0]],own:r[1],lot:r[2],det:r[3],paid:r[4],won:r[5],champ:!!r[6],net:r[5]-r[4]}));
+  return{E,R,t:raw.t}}
+function ordn(n){n=+n;const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function finTxt(p){p=String(p||"").toUpperCase();if(!p)return"";if(p==="1")return"Won";if(/^(CUT|MC)$/.test(p))return"Missed cut";if(/^(WD|DQ|MDF)$/.test(p))return p;if(/^T\d+$/.test(p))return p;if(/^\d+$/.test(p))return ordn(p);return p}
+function finNum(p){p=String(p||"").toUpperCase().replace(/^T/,"");return/^\d+$/.test(p)?+p:999}
+function detail(r){const d=r.det,s=r.e.sp;
+  if(s==="golf"){if(!Array.isArray(d)||!d.length)return"";
+    if(d.length===1)return d[0][0]!==r.lot?`${esc(d[0][0])} · ${esc(finTxt(d[0][1]))}`:(finTxt(d[0][1])?(finNum(d[0][1])<999&&d[0][1]!=="1"?"Finished ":"")+esc(finTxt(d[0][1])):"");
+    const b=d.slice().sort((a,c)=>finNum(a[1])-finNum(c[1]))[0];return`${d.length} golfers${b&&finNum(b[1])<999?(b[1]==="1"?` · had the winner, ${esc(b[0])}`:` · best ${esc(finTxt(b[1]))}, ${esc(b[0])}`):""}`}
+  if(s==="mm"){const[reg,seed,w]=d;return`${esc(reg)} · ${/–/.test(seed)?"seeds "+esc(seed):esc(seed)+" seed"} · ${w} win${w===1?"":"s"}`}
+  if(s==="nfl"){const[cf,sd,w,sh]=d;return`${esc(cf)} ${sd} seed · ${w} win${w===1?"":"s"}${sh?" · split ownership":""}`}
+  return""}
+const evShort=e=>e.name;
+
+/* ---------- profile ---------- */
+function netOf(rows){const g={};rows.forEach(r=>{const v=g[r.e.sp]||(g[r.e.sp]=[0,0]);v[0]+=r.paid;v[1]+=r.won});return Object.values(g).reduce((t,v)=>t+Math.round(v[1])-Math.round(v[0]),0)}
+function stats(rows){const o={paid:0,won:0,n:rows.length,titles:rows.filter(r=>r.champ),evs:new Set()};rows.forEach(r=>{o.paid+=r.paid;o.won+=r.won;o.evs.add(r.e.id)});o.net=netOf(rows);o.roi=o.paid?o.won/o.paid-1:0;return o}
+function ranks(){const B={};DATA.R.forEach(r=>{const b=B[r.own]||(B[r.own]={n:r.own,paid:0,won:0});b.paid+=r.paid;b.won+=r.won});
+  return Object.values(B).map(b=>Object.assign(b,{net:netOf(DATA.R.filter(r=>r.own===b.n))})).sort((a,b)=>b.net-a.net)}
+function render(){loadLook();const M=$("main");
+  if(!NAME||!DATA.R.some(r=>r.own===NAME))return picker(M);
+  const mine=DATA.R.filter(r=>r.own===NAME),T=stats(mine),RK=ranks(),rk=RK.findIndex(b=>b.n===NAME)+1;
+  document.title=NAME+" · Oak Street Auctions";
+  const yrs=[...new Set(mine.map(r=>r.e.y))].sort(),spAct=ORD.filter(k=>mine.some(r=>r.e.sp===k));
+  const allEv=Object.values(DATA.E);
+  // seasons
+  const byY={};mine.forEach(r=>{const v=byY[r.e.y]||(byY[r.e.y]={paid:0,won:0,sp:{}});v.paid+=r.paid;v.won+=r.won;v.sp[r.e.sp]=(v.sp[r.e.sp]||0)+r.net});
+  const ys=[];for(let y=yrs[0];y<=yrs[yrs.length-1];y++)ys.push(y);
+  const seasons=ys.map(y=>({y,net:byY[y]?Math.round(byY[y].won)-Math.round(byY[y].paid):null,sp:byY[y]?byY[y].sp:{}}));
+  const played=seasons.filter(s=>s.net!==null),best=played.slice().sort((a,b)=>b.net-a.net)[0];
+  // highlights
+  const by=(f)=>mine.slice().sort(f)[0];
+  const bb=by((a,b)=>b.net-a.net),big=by((a,b)=>b.won-a.won),wb=by((a,b)=>a.net-b.net);
+  const rep={};mine.forEach(r=>{if(r.e.sp==="golf"&&(/^(group|field)\b/i.test(r.lot)||(Array.isArray(r.det)&&r.det.length>1)))return;if(r.e.sp==="mm"&&/13–16/.test(r.lot))return;
+    const k=r.e.sp+"|"+r.lot,v=rep[k]||(rep[k]={sp:r.e.sp,lot:r.lot,n:0,net:0,yrs:new Set()});v.n++;v.net+=r.net;v.yrs.add(r.e.y)});
+  const reps=Object.values(rep).sort((a,b)=>b.n-a.n||b.net-a.net),top=reps[0];
+  const lotTxt=r=>`${esc(r.lot)}`,evTxt=r=>`<span class="dot" style="--c:${SPC[r.e.sp]}"></span>${esc(evShort(r.e))}`;
+  const H=[
+    `<div class="card h"><small>Best buy</small><strong>${lotTxt(bb)}</strong><p>${evTxt(bb)}</p><p>Paid ${fm(bb.paid)}, won ${fm(bb.won)} · <b class="${cl(bb.net)}">${sg(bb.net)}</b></p></div>`,
+    `<div class="card h"><small>Biggest payout</small><strong>${fm(big.won)}</strong><p>${lotTxt(big)} · ${evTxt(big)}</p><p>Paid ${fm(big.paid)}</p></div>`,
+    `<div class="card h"><small>Toughest beat</small><strong>${lotTxt(wb)}</strong><p>${evTxt(wb)}</p><p>Paid ${fm(wb.paid)}, won ${fm(wb.won)} · <b class="${cl(wb.net)}">${sg(wb.net)}</b></p></div>`,
+    top&&top.n>1?`<div class="card h"><small>Most bought</small><strong>${esc(top.lot)}</strong><p><span class="dot" style="--c:${SPC[top.sp]}"></span>${top.n} times (${[...top.yrs].sort().map(y=>"’"+String(y).slice(2)).join(", ")}) · <b class="${cl(top.net)}">${sg(top.net)}</b></p>${reps[1]&&reps[1].n>1?`<p>Next: ${esc(reps[1].lot)} ×${reps[1].n}${reps[2]&&reps[2].n>1?`, ${esc(reps[2].lot)} ×${reps[2].n}`:""}</p>`:""}</div>`
+      :`<div class="card h"><small>Most bought</small><strong>No repeats yet</strong><p>Every golfer and team bought only once so far.</p></div>`,
+    `<div class="card h"><small>Best season</small><strong>${best.y}</strong><p><b class="${cl(best.net)}">${sg(best.net)}</b>${played.length>1?` · ${played.filter(s=>s.net>0).length} of ${played.length} seasons in the black`:""}</p></div>`,
+    `<div class="card h"><small>Championships</small><strong>${T.titles.length?T.titles.length+" title"+(T.titles.length>1?"s":""):"Still chasing"}</strong>${T.titles.length?`<ul class="tl">${T.titles.slice().sort((a,b)=>b.e.key-a.e.key).map(r=>`<li><span class="dot" style="--c:${SPC[r.e.sp]}"></span><span><b>${esc(r.lot)}</b> · ${esc(evShort(r.e))}</span></li>`).join("")}</ul>`:`<p>No champion owned yet.</p>`}</div>`];
+  const spCards=ORD.map(k=>{const rs=mine.filter(r=>r.e.sp===k),held=allEv.filter(e=>e.sp===k).length;
+    if(!rs.length)return`<div class="card sp none" style="--c:${SPC[k]}"><h3><i></i>${SPN[k]}</h3><div class="net">Hasn’t bid yet</div><a href="${SPU[k]}">Open ${SPN[k]} →</a></div>`;
+    const s=stats(rs);return`<div class="card sp" style="--c:${SPC[k]}"><h3><i></i>${SPN[k]}</h3><div class="net ${cl(s.net)}">${sg(s.net)}</div>
+      <dl><div><dt>Spent</dt><dd>${fm(s.paid)}</dd></div><div><dt>Won</dt><dd>${fm(s.won)}</dd></div><div><dt>Auctions</dt><dd>${s.evs.size} of ${held}</dd></div><div><dt>Titles</dt><dd>${s.titles.length||"—"}</dd></div></dl>
+      <a href="${SPU[k]}">Open ${SPN[k]} →</a></div>`}).join("");
+  const since=Math.min(...mine.map(r=>r.e.y));
+  M.innerHTML=`<a class="back" href="/#leaderboard">← Oak Street leaderboard</a>
+  <div class="card hero">${tag(NAME)}<div class="who"><h2>${esc(NAME)}</h2><p>Bidding since <b>${since}</b> · ${spAct.map(k=>SPN[k]).join(", ")} · <b>${ordn(rk)}</b> of ${RK.length} all-time</p></div><button class="share" id="share">Share profile</button></div>
+  <div class="card nums">
+    <div><strong class="${cl(T.net)}">${sg(T.net)}</strong><small>Career net</small></div>
+    <div><strong>${fm(T.paid)}</strong><small>Spent</small></div>
+    <div><strong>${fm(T.won)}</strong><small>Won</small></div>
+    <div><strong class="${cl(T.roi*100)}">${(T.roi>=0?"+":"−")+Math.abs(Math.round(T.roi*100))}%</strong><small>Return</small></div>
+    <div><strong>${T.titles.length}</strong><small>Titles</small></div>
+    <div><strong>${T.evs.size}</strong><small>Auctions</small><em>of ${allEv.filter(e=>e.y>=since).length} since ${since}</em></div>
+    <div><strong>${T.n}</strong><small>Lots bought</small><em>${fm(T.paid/T.n)} average</em></div>
+    <div><strong>${best.y}</strong><small>Best season</small><em class="${cl(best.net)}">${sg(best.net)}</em></div>
+  </div>
+  <div class="sec"><h2>By sport</h2></div><div class="grid3">${spCards}</div>
+  <div class="sec"><h2>Highlights</h2></div><div class="hl">${H.join("")}</div>
+  <div class="sec"><h2>Year by year</h2><span>Net each season · career total</span></div>
+  <div class="card ch"><div class="lg"><span><i></i>Season up</span><span><i class="n"></i>Season down</span><span><i class="l"></i>Career total</span></div><div class="cw" id="cw"></div>
+   <details class="tbl"><summary>Show as a table</summary><table><thead><tr><th>Season</th>${ORD.filter(k=>spAct.includes(k)).map(k=>`<th>${SPN[k]}</th>`).join("")}<th>Net</th><th>Career</th></tr></thead><tbody>${(()=>{let run=0;return seasons.map(s=>{run+=s.net||0;return`<tr><td>${s.y}</td>${ORD.filter(k=>spAct.includes(k)).map(k=>`<td class="${cl(s.sp[k]||0)}">${s.sp[k]!=null?sg(s.sp[k]):"—"}</td>`).join("")}<td class="${cl(s.net||0)}">${s.net==null?"—":sg(s.net)}</td><td class="${cl(run)}">${sg(run)}</td></tr>`}).join("")})()}</tbody></table></details></div>
+  <div class="sec"><h2>Every purchase</h2><span id="pcount"></span></div>
+  <div class="flt"><div class="chips" id="spf">${["all",...spAct].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${ST.sp===k}">${k==="all"?"All":SPN[k]}</button>`).join("")}</div>
+   <span class="sp2"></span>
+   <select class="sel" id="yrf" aria-label="Season"><option value="all">All seasons</option>${yrs.slice().reverse().map(y=>`<option value="${y}"${String(ST.yr)===String(y)?" selected":""}>${y}</option>`).join("")}</select>
+   <select class="sel" id="srt" aria-label="Sort"><option value="new">Newest first</option><option value="best">Biggest wins</option><option value="worst">Biggest losses</option><option value="paid">Most paid</option></select></div>
+  <div class="card pl" id="pl"></div>
+  <div class="note">Numbers come straight from the golf, March Madness and NFL sites, so they match each site’s all-time standings. 🏆 = champion.</div>`;
+  $("srt").value=ST.sort;
+  chart(seasons);purchases(mine);
+  $("spf").onclick=e=>{const b=e.target.closest("button");if(!b)return;ST.sp=b.dataset.k;ST.all=false;[...$("spf").children].forEach(c=>c.setAttribute("aria-pressed",c===b));purchases(mine)};
+  $("yrf").onchange=e=>{ST.yr=e.target.value;ST.all=false;purchases(mine)};
+  $("srt").onchange=e=>{ST.sort=e.target.value;ST.all=false;purchases(mine)};
+  $("share").onclick=async()=>{const url=location.origin+plink(NAME),b=$("share");
+    try{if(navigator.share){await navigator.share({title:NAME+" · Oak Street Auctions",url});return}}catch(e){if(e&&e.name==="AbortError")return}
+    try{await navigator.clipboard.writeText(url);b.textContent="Link copied"}catch(e){b.textContent=url}setTimeout(()=>b.textContent="Share profile",2500)};
+}
+function purchases(mine){let rs=mine.filter(r=>(ST.sp==="all"||r.e.sp===ST.sp)&&(ST.yr==="all"||String(r.e.y)===String(ST.yr)));
+  const paid=rs.reduce((a,r)=>a+r.paid,0),won=rs.reduce((a,r)=>a+r.won,0);
+  $("pcount").innerHTML=`${rs.length} lot${rs.length===1?"":"s"} · <span class="${cl(netOf(rs))}">${sg(netOf(rs))}</span>`;
+  const row=r=>`<tr><td><span class="lot">${esc(r.lot)}${r.champ?'<span class="cup" title="Champion">🏆</span>':""}</span><span class="d">${detail(r)}</span><span class="pw">${fm(r.paid)} → ${fm(r.won)}</span></td><td class="hm">${fm(r.paid)}</td><td class="hm">${fm(r.won)}</td><td class="nt ${cl(r.net)}">${sg(r.net)}</td></tr>`;
+  const head=`<colgroup><col><col class="m"><col class="m"><col class="n"></colgroup><thead><tr><th>Lot</th><th class="hm">Paid</th><th class="hm">Won</th><th>Net</th></tr></thead>`;
+  let body="",LIM=ST.all?1e9:(ST.sort==="new"?8:40),more=false;
+  if(!rs.length)body=`<tr class="empty"><td colspan="${PHONE()?2:4}">No purchases for this filter.</td></tr>`;
+  else if(ST.sort==="new"){const G={};rs.forEach(r=>(G[r.e.id]=G[r.e.id]||[]).push(r));
+    const evs=Object.keys(G).map(id=>DATA.E[id]).sort((a,b)=>b.key-a.key);more=evs.length>LIM;
+    body=evs.slice(0,LIM).map(e=>{const g=G[e.id].sort((a,b)=>b.paid-a.paid),n=Math.round(g.reduce((a,r)=>a+r.won,0))-Math.round(g.reduce((a,r)=>a+r.paid,0));
+      return`<tr class="ev" style="--c:${SPC[e.sp]}"><td colspan="${PHONE()?1:3}"><span><i></i>${esc(e.name)}<small>${g.length} lot${g.length===1?"":"s"} · ${fm(e.pot)} pot</small></span></td><td class="${cl(n)}">${sg(n)}</td></tr>`+g.map(row).join("")}).join("")}
+  else{const f={best:(a,b)=>b.net-a.net,worst:(a,b)=>a.net-b.net,paid:(a,b)=>b.paid-a.paid}[ST.sort];const s=rs.slice().sort(f);more=s.length>LIM;
+    body=s.slice(0,LIM).map(r=>row(r).replace('<span class="d">',`<span class="d">${esc(r.e.name)} · `)).join("")}
+  $("pl").innerHTML=`<table>${head}<tbody>${body}</tbody></table>${more?`<button class="morep" id="morep">Show all</button>`:""}`;
+  if(more)$("morep").onclick=()=>{ST.all=true;purchases(mine)}}
+
+/* ---------- chart: season net bars + career line ---------- */
+function chart(seasons){const box=$("cw");if(!box)return;
+  const W=Math.max(320,box.clientWidth||900),Hh=W<520?220:260,pl=W<520?46:58,pr=12,pt=14,pb=28;
+  let run=0;const pts=seasons.map(s=>(run+=s.net||0,Object.assign({},s,{run})));
+  const vals=pts.flatMap(p=>[p.net||0,p.run,0]);let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+100;
+  const step=nice((hi-lo)/4);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const y=v=>pt+(hi-v)/(hi-lo)*(Hh-pt-pb),bw=(W-pl-pr)/pts.length,x=i=>pl+bw*i+bw/2,barW=Math.min(46,bw*.5);
+  let g="";for(let v=lo;v<=hi+1e-9;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?"var(--mut)":"var(--grid)"}" stroke-width="${v===0?1:1}"${v===0?' stroke-opacity=".6"':""}/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v<0?"−":""}$${Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(Math.abs(v)%1000?1:0)+"k":Math.abs(v)}</text>`;
+  const bars=pts.map((p,i)=>{if(p.net===null)return`<text x="${x(i)}" y="${y(0)-6}" text-anchor="middle">—</text>`;const y0=y(0),y1=y(p.net),top=Math.min(y0,y1),h=Math.max(2,Math.abs(y1-y0)),up=p.net>=0;
+    const r=Math.min(4,barW/2,h);const xl=x(i)-barW/2,xr=x(i)+barW/2;
+    const d=up?`M${xl},${top+h}V${top+r}Q${xl},${top} ${xl+r},${top}H${xr-r}Q${xr},${top} ${xr},${top+r}V${top+h}Z`:`M${xl},${top}V${top+h-r}Q${xl},${top+h} ${xl+r},${top+h}H${xr-r}Q${xr},${top+h} ${xr},${top+h-r}V${top}Z`;
+    return`<path d="${d}" fill="${up?"var(--pos)":"var(--neg)"}"/>`}).join("");
+  const line=`<polyline points="${pts.map((p,i)=>x(i)+","+y(p.run)).join(" ")}" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round"/>`+pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.run)}" r="4.5" fill="var(--fg)" stroke="var(--card)" stroke-width="2"/>`).join("");
+  const xl=pts.map((p,i)=>`<text x="${x(i)}" y="${Hh-8}" text-anchor="middle">${W<520&&pts.length>6?"’"+String(p.y).slice(2):p.y}</text>`).join("");
+  const hits=pts.map((p,i)=>`<rect data-i="${i}" x="${pl+bw*i}" y="${pt}" width="${bw}" height="${Hh-pt-pb}" fill="transparent"/>`).join("");
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Net by season and career total">${g}${bars}${line}${xl}${hits}</svg><div class="tip" id="tip" hidden></div>`;
+  const tip=$("tip"),svg=box.querySelector("svg");
+  const show=i=>{const p=pts[i];const sx=svg.getBoundingClientRect().width/W;
+    tip.innerHTML=`<b>${p.y}</b>${p.net===null?`<div><span>No auctions</span></div>`:ORD.filter(k=>p.sp[k]!=null).map(k=>`<div><span>${SPN[k]}</span><strong class="${cl(p.sp[k])}">${sg(p.sp[k])}</strong></div>`).join("")+`<div><span>Season</span><strong class="${cl(p.net)}">${sg(p.net)}</strong></div>`}<div><span>Career</span><strong class="${cl(p.run)}">${sg(p.run)}</strong></div>`;
+    tip.hidden=false;let left=x(i)*sx;const half=85;left=Math.max(half,Math.min(box.clientWidth-half,left));tip.style.left=left+"px";tip.style.top=(Math.min(y(p.run),y(p.net||0),y(0))*sx)+"px"};
+  svg.querySelectorAll("rect[data-i]").forEach(r=>{r.addEventListener("mouseenter",()=>show(+r.dataset.i));r.addEventListener("click",()=>show(+r.dataset.i))});
+  svg.addEventListener("mouseleave",()=>tip.hidden=true)}
+function nice(v){const p=Math.pow(10,Math.floor(Math.log10(Math.max(v,1)))),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+
+/* ---------- picker (no name, or unknown name) ---------- */
+function picker(M){document.title="Bidders · Oak Street Auctions";const RK=ranks();
+  M.innerHTML=`<a class="back" href="/#leaderboard">← Oak Street leaderboard</a>${NAME?`<p class="note" style="margin:0 2px 10px">No bidder named “${esc(NAME)}” yet.</p>`:""}
+  <div class="sec" style="margin-top:8px"><h2>Bidder profiles</h2><span>${RK.length} bidders</span></div>
+  <div class="pk">${RK.map(b=>`<a class="card" href="${plink(b.n)}">${tag(b.n)}<span class="nm">${esc(b.n)}</span><em class="${cl(b.net)}">${sg(b.net)}</em></a>`).join("")}</div>`}
+
+/* ---------- live refresh: read each site directly so profiles are never out of date ---------- */
+const SRC={golf:"/majors/?embed=1",mm:"/march-madness/?embed=1",nfl:"/nfl/?embed=1"};
+function readSite(k){return new Promise(res=>{const f=document.createElement("iframe");f.style.cssText="position:absolute;width:1px;height:1px;left:-9999px;border:0;visibility:hidden";f.setAttribute("aria-hidden","true");f.tabIndex=-1;
+  let n=0;const done=v=>{clearInterval(t);f.remove();res(v)};
+  const t=setInterval(()=>{n++;try{const w=f.contentWindow;if(w&&w.document.readyState==="complete"){const v=w.eval(window.OSAX[k]);if(v&&v.R&&v.R.length)return done(v)}}catch(e){}if(n>80)done(null)},250);
+  f.src=SRC[k];document.body.appendChild(f)})}
+async function refresh(){try{const got=await Promise.all(ORD.map(readSite));if(got.some(v=>!v))return;
+  const raw={t:new Date().toISOString().slice(0,10),E:got.flatMap(v=>v.E),R:got.flatMap(v=>v.R)};
+  const sig=JSON.stringify([raw.E,raw.R]),cur=JSON.stringify([DATA.raw.E,DATA.raw.R]);
+  try{localStorage.setItem("osa-profiles",JSON.stringify(raw))}catch(e){}
+  if(sig!==cur){DATA=Object.assign(prep(raw),{raw});rerender()}}catch(e){}}
+function rerender(){const y=scrollY;render();scrollTo(0,y)}
+
+let raw=window.OSAP;try{const c=JSON.parse(localStorage.getItem("osa-profiles")||"null");if(c&&c.R&&c.R.length&&(!raw||c.t>=raw.t))raw=c}catch(e){}
+DATA=Object.assign(prep(raw),{raw});render();
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if($("cw"))rerender()},200)});
+setTimeout(refresh,600);
+</script>
+</body>
+</html>

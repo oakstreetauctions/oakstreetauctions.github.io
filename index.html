@@ -88,7 +88,7 @@ main{position:relative;z-index:2;max-width:980px;margin:16px auto 0;padding:0 16
 .lb td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .lb tr:last-child td{border-bottom:0}
 .lb .rk{width:28px;text-align:center;color:var(--mut);font:400 15px var(--serif)}
-.lb .who{text-align:left;width:auto}.lb .who div{display:flex;align-items:center;gap:10px;font-weight:600;min-width:0}.lb .who span:not(.tag){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb .tr{font:600 12px var(--ui);color:var(--mut);white-space:nowrap}
+.lb .who{text-align:left;width:auto}.lb .who div,.lb .who .pf{display:flex;align-items:center;gap:10px;font-weight:600;min-width:0}.lb .who .pf{text-decoration:none}.lb .who .pf:hover span:not(.tag):not(.tr){text-decoration:underline;text-underline-offset:3px}.lb .who span:not(.tag){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb .tr{font:600 12px var(--ui);color:var(--mut);white-space:nowrap}
 .lb th.sp,.lb td.sp{width:84px}.lb th:last-child,.lb td:last-child{width:96px}.lb th:first-child,.lb td:first-child{width:44px}
 .lb .tot{font:700 15px var(--ui)}
 .lb .pos{color:var(--pos)}.lb .neg{color:var(--neg)}.lb .z{color:var(--line)}
@@ -117,7 +117,7 @@ footer b{font:400 italic 16px var(--serif);color:var(--fg)}footer nav{display:fl
 
   <div class="sec" id="leaderboard"><h2>Oak Street leaderboard</h2></div>
   <div class="card lb" id="lb"></div>
-  <div class="note">Net across every finished auction: golf majors and FedEx Cup Playoffs, March Madness and the NFL playoffs. 🏆 = champions owned.</div>
+  <div class="note">Net across every finished auction: golf majors and FedEx Cup Playoffs, March Madness and the NFL playoffs. 🏆 = champions owned. Tap a name for that bidder’s full profile, or <a href="/bidder/" style="color:var(--green);font-weight:600;text-decoration:none">see every bidder</a>.</div>
 </main>
 <footer><b>Oak Street Auctions</b><nav><a href="/majors/">Golf</a><a href="/march-madness/">March Madness</a><a href="/nfl/">NFL Playoffs</a></nav></footer>
 <script>
@@ -152,7 +152,7 @@ function draw(sched){const O=window.OSA,S=O.sites,today=new Date();today.setHour
   else $("next").style.display="none";
   // leaderboard
   const B=O.board,row=(r,i)=>{const net=r.won-r.paid,cell=k=>r.by[k]==null?'<td class="sp z">—</td>':`<td class="sp ${cl(r.by[k])}">${sg(r.by[k])}</td>`;
-    return`<tr><td class="rk">${i+1}</td><td class="who"><div>${tag(r.n)}<span>${r.n}</span>${r.titles?`<span class="tr">🏆${r.titles>1?"×"+r.titles:""}</span>`:""}</div></td>${cell("golf")}${cell("mm")}${cell("nfl")}<td class="tot ${cl(net)}">${sg(net)}</td></tr>`};
+    return`<tr><td class="rk">${i+1}</td><td class="who"><a class="pf" href="/bidder/?n=${encodeURIComponent(r.n)}">${tag(r.n)}<span>${r.n}</span>${r.titles?`<span class="tr">🏆${r.titles>1?"×"+r.titles:""}</span>`:""}</a></td>${cell("golf")}${cell("mm")}${cell("nfl")}<td class="tot ${cl(net)}">${sg(net)}</td></tr>`};
   const render=all=>{$("lb").innerHTML=`<table><thead><tr><th></th><th style="text-align:left">Bidder</th><th class="sp">Golf</th><th class="sp">MM</th><th class="sp">NFL</th><th>Net</th></tr></thead><tbody>${(all?B:B.slice(0,10)).map(row).join("")}</tbody></table>${B.length>10?`<button class="more" id="lbm">${all?"Show top 10":"Show all "+B.length+" bidders"}</button>`:""}`;
     const m=$("lbm");if(m)m.onclick=()=>render(!all)};
   render(false)}
