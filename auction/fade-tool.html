@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Banner fade tool · Oak Street Auctions</title>
+<style>
+:root{--bg:#0b0f14;--card:#141a22;--fg:#eef1f5;--mut:#9aa4b2;--line:#263040;--acc:#d9b54a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.96);border-bottom:1px solid var(--line);padding:14px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:14px 26px;align-items:center}
+h1{grid-column:1/-1;margin:0;font-size:16px;font-weight:700}
+h1 span{color:var(--mut);font-weight:500}
+label{display:grid;gap:6px;font-weight:600;font-size:13px}
+label b{color:var(--acc);font-variant-numeric:tabular-nums}
+label small{color:var(--mut);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.out{font:600 13px ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;white-space:nowrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 12px;font:600 12.5px inherit;cursor:pointer}
+button:hover{border-color:var(--acc)}
+.chk{display:flex;gap:6px;align-items:center;font-weight:500;color:var(--mut)}
+main{padding:18px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:16px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cell p{margin:0;padding:8px 12px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line)}
+.vp{position:relative;width:100%;overflow:hidden}
+.vp iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+@media(max-width:700px){header{grid-template-columns:1fr}.side{align-items:stretch}main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Banner fade tool <span>· drag until it looks right, then send Claude the two numbers</span></h1>
+  <label>Solid team color ends <b id="hv"></b><small>Measured from the right edge of the logo. Negative = inside the logo.</small><input id="h" type="range" min="-120" max="300" step="2"></label>
+  <label>Fully black by <b id="bv"></b><small>Measured from the right edge of the logo. The school name starts at about +28.</small><input id="b" type="range" min="-60" max="420" step="2"></label>
+  <div class="side">
+    <div class="out" id="out"></div>
+    <div class="btns"><button id="copy">Copy numbers</button><button id="live">Back to live (−16 · +420)</button><label class="chk"><input type="checkbox" id="g" checked>Show guide lines (white = solid ends, gold = black by)</label></div>
+  </div>
+</header>
+<main id="main"></main>
+<script>
+/* Same page and logos as the TV view. Nothing here is saved or sent to the auction. */
+const LOTS=[["mm","Duke"],["mm","Tennessee"],["mm","Vanderbilt"],["mm","Iowa"],["mm","Virginia Tech / Marquette"],["mm","West Virginia"],["nfl","Detroit Lions"],["nfl","Jacksonville Jaguars"]];
+const $=id=>document.getElementById(id);
+let H=-16,B=420;
+try{const q=new URLSearchParams(location.search);if(q.has("h"))H=+q.get("h");if(q.has("b"))B=+q.get("b")}catch(e){}
+$("h").value=H;$("b").value=B;
+const frames=[];
+LOTS.forEach(([ek,n],i)=>{const c=document.createElement("div");c.className="cell";
+  c.innerHTML=`<div class="vp"><iframe src="/auction/?fadetool=${i}#tv" title="${n}" tabindex="-1"></iframe></div><p>${n}${ek==="nfl"?" · NFL":""}</p>`;
+  $("main").appendChild(c);const f=c.querySelector("iframe");frames.push({f,ek,n,vp:c.querySelector(".vp"),ready:false});
+  f.addEventListener("load",()=>setup(frames[i]))});
+function setup(F){const w=F.f.contentWindow;let tries=0;
+  const go=()=>{try{
+      // make this copy of the page read-only: nothing it does can touch the real auction's saved state
+      try{w.Storage.prototype.setItem=function(){};w.Storage.prototype.removeItem=function(){}}catch(e){}
+      const ok=w.eval(`typeof EV!=="undefined"&&typeof render==="function"`);if(!ok){if(++tries<60)return setTimeout(go,150);return}
+      w.eval(`(()=>{EK=${JSON.stringify(F.ek)};A=EV[EK];const n=${JSON.stringify(F.n)};if(!A.lots.some(l=>l[0]===n))A.lots.push([n,[n],1]);
+        S={sales:[],queue:[n],price:"85",buyer:Object.keys(A.look||{})[0]||"",flash:0};try{persist=()=>{}}catch(e){}render()})()`);
+      const st=w.document.createElement("style");st.id="fadetool";w.document.head.appendChild(st);
+      F.ready=true;F.w=w;fit(F);setTimeout(()=>{fit(F);measure(F);apply()},900);setTimeout(()=>{fit(F);measure(F);apply()},2500);
+    }catch(e){if(++tries<60)setTimeout(go,150)}};go()}
+function measure(F){const d=F.w.document,st=d.querySelector("#tv .stage");if(!st)return;const sr=st.getBoundingClientRect(),z=sr.width/st.offsetWidth;
+  const im=[...st.querySelectorAll("img")].filter(i=>i.getBoundingClientRect().width>0);
+  const le=im.length?Math.max(...im.map(i=>(i.getBoundingClientRect().right-sr.left)/z)):148;st.style.setProperty("--le",Math.round(le)+"px");
+  const r=sr; F.box={top:(r.top-8)/1,h:(r.height+16)}}
+function fit(F){const vp=F.vp,w=vp.clientWidth,st=F.w.document.querySelector("#tv .stage");if(!st)return;
+  const r=st.getBoundingClientRect(),m=10,s=w/(r.width+m*2);F.f.style.transform=`scale(${s}) translate(${-(r.left-m)}px,${-(r.top-m)}px)`;vp.style.height=Math.round((r.height+m*2)*s)+"px"}
+function css(){const g=(p)=>`linear-gradient(90deg,${p} 0,${p} calc(var(--le) + ${H}px),#000 calc(var(--le) + ${Math.max(B,H)}px))`;
+  return `.tv .stage.team[data-tv="fade"]:not(.psplit){background:${g("var(--p)")}!important}
+.tv .stage.team.psplit{background:linear-gradient(to bottom,transparent calc(100% - 6px),var(--q) calc(100% - 6px)) 0 0/100% 50% no-repeat,${g("var(--p)")} 0 0/100% 50% no-repeat,${g("var(--p2)")} 0 100%/100% 50% no-repeat!important}
+.tv .stage.team .lot,.tv .stage.team .mem,.tv .stage.team .mem .nick,.tv .stage.team .pn,.tv .stage.team .pk{color:#fff!important}`}
+function apply(){H=+$("h").value;B=+$("b").value;if(B<H){B=H;$("b").value=B}
+  $("hv").textContent=(H>=0?"+":"")+H+"px";$("bv").textContent=(B>=0?"+":"")+B+"px";
+  $("out").textContent=`solid ${H>=0?"+":""}${H} · black ${B>=0?"+":""}${B}`;
+  const c=css();frames.forEach(F=>{if(!F.ready)return;const s=F.w.document.getElementById("fadetool");if(s)s.textContent=c;
+    const d=F.w.document,st=d.querySelector("#tv .stage");if(!st)return;
+    [["g1",H,"rgba(255,255,255,.7)"],["g2",Math.max(B,H),"#d9b54a"]].forEach(([id,v,col])=>{let e=st.querySelector("."+id);
+      if(!e){e=d.createElement("div");e.className=id;st.appendChild(e)}
+      e.style.cssText=`position:absolute;z-index:6;top:0;bottom:0;width:0;border-left:3px dashed ${col};pointer-events:none;left:calc(var(--le) + ${v}px);display:${$("g").checked?"block":"none"}`})})}
+$("h").oninput=apply;$("b").oninput=apply;$("g").onchange=apply;
+$("live").onclick=()=>{$("h").value=-16;$("b").value=420;apply()};
+$("copy").onclick=async()=>{const t=$("out").textContent;try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied"}catch(e){$("copy").textContent=t}setTimeout(()=>$("copy").textContent="Copy numbers",1800)};
+addEventListener("resize",()=>frames.forEach(F=>F.ready&&fit(F)));
+apply();
+</script>
+</body>
+</html>
