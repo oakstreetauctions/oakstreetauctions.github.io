@@ -167,7 +167,7 @@
   "loyolachicago": "../assets/ncaa/logos/2350.png",
   "loyolamarymount": "../assets/ncaa/logos/2351.png",
   "loyolamd": "../assets/ncaa/logos/2352.png",
-  "lsu": "../assets/ncaa/logos/99.png",
+  "lsu": "https://images.squarespace-cdn.com/content/v1/57570791a3360cd6b793610f/1468612807753-28Y08NZQYXCX1OBPXKM5/head-main.png",
   "maine": "../assets/ncaa/logos/311.png",
   "manhattan": "../assets/ncaa/logos/2363.png",
   "marist": "../assets/ncaa/logos/2368.png",
@@ -316,7 +316,7 @@
   "stthomas": "../assets/ncaa/logos/2900.png",
   "syracuse": "../assets/ncaa/logos/183.png",
   "tarletonst": "../assets/ncaa/logos/2627.png",
-  "tcu": "../assets/ncaa/logos/2628.png",
+  "tcu": "https://www.liblogo.com/img-logo/tc6296t211-tcu-horned-frogs-logo-tcu-horned-frogs-secondary-logo-ncaa-division-i-s-t-ncaa-s-t.png",
   "temple": "../assets/ncaa/logos/218.png",
   "tennessee": "../assets/ncaa/logos/2633.png",
   "tennesseemartin": "../assets/ncaa/logos/2630.png",
@@ -391,5 +391,5 @@
   "xavier": "../assets/ncaa/logos/2752.png",
   "yale": "../assets/ncaa/logos/43.png",
   "youngstownst": "../assets/ncaa/logos/2754.png",
-  "pitt": "../assets/ncaa/logos/221.png"
+  "pitt": "https://www.shopthesoho.com/cdn/shop/collections/PITT.png?v=1712768954"
 }
