@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TV demo · Oak Street Auctions</title>
+<style>
+:root{--bg:#0b0f14;--card:#141a22;--fg:#eef1f5;--mut:#9aa4b2;--line:#263040;--acc:#d9b54a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,20,.97);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+h1{margin:0;font-size:15px;font-weight:700;width:100%}
+h1 span{color:var(--mut);font-weight:500}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp b{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-right:4px}
+button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 12px;font:600 13px inherit;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:#111}
+button.go{background:#1f7a4d;border-color:#1f7a4d}
+.note{color:var(--mut);font-size:12.5px;width:100%}
+main{padding:16px 20px 30px}
+.vp{position:relative;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#000}
+.vp iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>TV demo <span>· the real auction TV view with the three ideas switched on. Nothing here touches your auction.</span></h1>
+  <div class="grp"><b>Auction</b><button data-ev="mm" class="on">March Madness</button><button data-ev="nfl">NFL</button></div>
+  <div class="grp"><b>Run it</b><button class="go" id="next">Next lot</button><button id="bid">Raise bid</button><button id="sell">Sell</button><button id="auto">▶ Auto-play</button></div>
+  <div class="grp"><b>1. Entrance</b><button data-ent="1" class="on">On</button><button data-ent="0">Off</button></div>
+  <div class="grp"><b>2. Sold box</b><button data-sold="neon" class="on">Team glow</button><button data-sold="buyer">Buyer’s color</button><button data-sold="team">Team color</button><button data-sold="now">Now (blue)</button></div>
+  <div class="grp"><b>3. Neon stripe</b><button data-neon="1" class="on">On</button><button data-neon="0">Off</button></div>
+  <div class="note">Next lot plays the entrance. Raise bid adds $5 for a random bidder. Sell shows the sold box for 2.2 seconds, like the real page. Auto-play does it all on a loop.</div>
+</header>
+<main><div class="vp" id="vp"><iframe id="f" src="/auction/?tvdemo=1#tv" title="TV view" tabindex="-1"></iframe></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const OPT={ev:"mm",ent:1,sold:"neon",neon:1};
+let W=null,order=[],idx=0,auto=0,price=0;
+
+/* the three ideas, as they would be added to the TV view */
+const CSS=()=>`
+/* 1. entrance: color sweeps in from the left, then logo, name and bid box slide in */
+${OPT.ent?`
+@keyframes osaSweep{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes osaIn{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes osaFade{from{opacity:0}to{opacity:1}}
+.tv .stage.team.enter::before{content:"";display:block!important;position:absolute;inset:0;z-index:0;background:#000!important;transform-origin:100% 50%;animation:osaSweep .55s cubic-bezier(.6,0,.2,1) both;pointer-events:none;width:auto!important;height:auto!important}
+.tv .stage.enter .team-logo{animation:osaIn .45s .18s cubic-bezier(.2,.7,.2,1) both}
+.tv .stage.enter .lot,.tv .stage.enter .pn{animation:osaIn .45s .26s cubic-bezier(.2,.7,.2,1) both}
+.tv .stage.enter .mem,.tv .stage.enter .pk,.tv .stage.enter .pi,.tv .stage.enter .blist{animation:osaIn .45s .34s cubic-bezier(.2,.7,.2,1) both}
+.tv .stage.enter .bid{animation:osaFade .4s .4s ease-out both}
+`:""}
+/* 3. neon stripe: the bottom stripe in the team's secondary color glows */
+${OPT.neon?`
+.tv .stage.team[data-tv="fade"]:after{box-shadow:0 0 6px 1px var(--q2),0 0 18px 3px color-mix(in srgb,var(--q2) 70%,transparent),0 -6px 30px 2px color-mix(in srgb,var(--q2) 35%,transparent);z-index:2}
+`:""}
+/* 2. sold box */
+${OPT.sold==="neon"?`
+.tv .stage.team .bid.sold{background:#0d1622!important;color:#fff!important;border:2px solid var(--q2)!important;box-shadow:0 0 14px 2px color-mix(in srgb,var(--q2) 75%,transparent),inset 0 0 18px color-mix(in srgb,var(--q2) 30%,transparent)!important}
+.tv .stage.team .bid.sold small{color:var(--q2)!important;opacity:1}
+.tv .stage:not(.team) .bid.sold{background:#0d1622!important;color:#fff!important;border:2px solid #fff!important;box-shadow:0 0 14px 2px rgba(255,255,255,.55)!important}
+.tv .stage:not(.team) .bid.sold small{color:#fff!important}
+`:OPT.sold==="buyer"?`
+.tv .stage .bid.sold{background:var(--bc)!important;color:var(--bt)!important;border-color:var(--bc)!important}
+.tv .stage .bid.sold small{color:var(--bt)!important;opacity:.75}
+.tv .stage .bid.sold .tag{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+`:OPT.sold==="team"?`
+.tv .stage.team .bid.sold{background:var(--p)!important;color:#fff!important;border-color:color-mix(in srgb,var(--p) 70%,#fff)!important}
+.tv .stage.team .bid.sold small{color:rgba(255,255,255,.8)!important}
+.tv .stage:not(.team) .bid.sold{background:#0d1622!important;color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+.tv .stage:not(.team) .bid.sold small{color:rgba(255,255,255,.75)!important}
+`:""}
+.tv .bid.sold{animation:osaPop .35s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes osaPop{from{transform:scale(.92)}to{transform:none}}
+`;
+
+function boot(){const w=$("f").contentWindow;let n=0;
+  const go=()=>{try{
+    try{w.Storage.prototype.setItem=function(){};w.Storage.prototype.removeItem=function(){}}catch(e){}
+    if(!w.eval(`typeof EV!=="undefined"&&typeof render==="function"`)){if(++n<80)return setTimeout(go,150);return}
+    W=w;
+    // run in the page: never save, and mark the header "enter" only when a new lot comes up
+    w.eval(`try{persist=()=>{}}catch(e){};window.__lastLot=null;{const _d=drawTV;drawTV=function(){const r=_d.apply(this,arguments);try{
+      const st=document.querySelector("#tv .stage");const cur=(S.flash?"sold:":"")+(S.queue[0]||"");
+      if(st&&!S.flash&&S.queue[0]&&window.__lastLot!==S.queue[0]){st.classList.add("enter")}
+      if(!S.flash&&S.queue[0])window.__lastLot=S.queue[0];
+      const b=st&&st.querySelector(".bid.sold");if(b&&S.sales.length){const L=A.look[S.sales[S.sales.length-1][1]];if(L){st.style.setProperty("--bc",L[1]);st.style.setProperty("--bt",L[2])}}
+    }catch(e){}return r}}`);
+    const s=w.document.createElement("style");s.id="osa-demo-css";w.document.head.appendChild(s);
+    load(OPT.ev);fit()}catch(e){if(++n<80)setTimeout(go,150)}};go()}
+function load(ev){OPT.ev=ev;order=W.eval(`EV[${JSON.stringify(ev)}].lots.map(l=>l[0])`).sort(()=>Math.random()-.5);idx=0;
+  W.eval(`EK=${JSON.stringify(ev)};A=EV[EK];S={sales:[],queue:[],price:"",buyer:"",flash:0};window.__lastLot=null`);next()}
+function bidders(){return W.eval(`Object.keys(A.look)`)}
+function next(){const n=order[idx++%order.length];price=0;
+  W.eval(`S.flash=0;S.queue=[${JSON.stringify(n)}];S.price="";S.buyer="";render()`);style()}
+function raise(){const b=bidders();price+=5+5*Math.floor(Math.random()*3);const who=b[Math.floor(Math.random()*b.length)];
+  W.eval(`S.price=${JSON.stringify(String(price))};S.buyer=${JSON.stringify(who)};render()`)}
+function sell(){if(!price)raise();W.eval(`(()=>{const n=S.queue[0];if(!n)return;S.sales.push([n,S.buyer,+S.price]);S.flash=1;JUST=n;render()})()`);
+  clearTimeout(sell.t);sell.t=setTimeout(()=>{if(auto)return;next()},2200)}
+function style(){if(!W)return;W.document.getElementById("osa-demo-css").textContent=CSS()}
+function fit(){const vp=$("vp"),s=vp.clientWidth/1920;$("f").style.transform=`scale(${s})`;vp.style.height=Math.round(1080*s)+"px"}
+function loop(){if(!auto)return;next();let k=0;const t=setInterval(()=>{if(!auto)return clearInterval(t);if(++k<=3)raise();else{clearInterval(t);sell();setTimeout(loop,2400)}},900)}
+document.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ev]").forEach(x=>x.classList.toggle("on",x===b));load(b.dataset.ev)});
+[["ent","data-ent"],["sold","data-sold"],["neon","data-neon"]].forEach(([k,a])=>document.querySelectorAll(`[${a}]`).forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(`[${a}]`).forEach(x=>x.classList.toggle("on",x===b));const v=b.getAttribute(a);OPT[k]=isNaN(+v)?v:+v;style()}));
+$("next").onclick=next;$("bid").onclick=raise;$("sell").onclick=sell;
+$("auto").onclick=()=>{auto=!auto;$("auto").classList.toggle("on",!!auto);$("auto").textContent=auto?"■ Stop":"▶ Auto-play";if(auto)loop()};
+$("f").addEventListener("load",boot);addEventListener("resize",fit);
+</script>
+</body>
+</html>
