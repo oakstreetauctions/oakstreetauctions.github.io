@@ -431,6 +431,12 @@ html:root[data-ev] .tvbox{background:var(--tv2)}
 .tv:is([data-ev="masters"],[data-ev="pga"],[data-ev="usopen"],[data-ev="open"]) .stage .bid.sold small{color:#fff!important;opacity:1}
 .tv:is([data-ev="masters"],[data-ev="pga"],[data-ev="usopen"],[data-ev="open"]) .stage.enter::before{content:"";display:block!important;position:absolute;inset:0;z-index:0;background:#000!important;transform-origin:100% 50%;animation:osaSweep .55s cubic-bezier(.6,0,.2,1) both;pointer-events:none}
 .tv:is([data-ev="masters"],[data-ev="pga"],[data-ev="usopen"],[data-ev="open"]) .stage.enter>*:not(.bid){animation:osaIn .45s .22s cubic-bezier(.2,.7,.2,1) both}
+
+/* ===== March Madness 13-16 bundles: NCAA light blue fading to black, white stripe ===== */
+.tv[data-ev="mm"] .stage.bunst{position:relative;background:linear-gradient(90deg,#009cde 0,#000 646px)}
+.tv[data-ev="mm"] .stage.bunst::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#fff;z-index:1}
+.tv[data-ev="mm"] .stage.bunst .bid:not(.sold){background:#0d1622;border-color:rgba(255,255,255,.34)}
+.tv[data-ev="mm"] .stage.bunst.enter::before{content:"";display:block!important;position:absolute;inset:0;z-index:0;background:#000!important;transform-origin:100% 50%;animation:osaSweep .55s cubic-bezier(.6,0,.2,1) both;pointer-events:none}
 </style>
 
 <div class="top"><h1>Oak Street <span>Auction Night</span></h1><select id="evsel" class="evtop" aria-label="Auction"><option value="masters">Masters (56 lots)</option><option value="pga">PGA Championship (65 lots)</option><option value="usopen">U.S. Open (65 lots)</option><option value="open">The Open (66 lots)</option><option value="nfl">NFL Playoffs (14 teams)</option><option value="mm">March Madness (52 lots)</option></select><p><a href="/" style="color:inherit;text-decoration:none">Oak Street Auctions</a><br><span id="netSt" class="netst" hidden>Offline · still saving</span><span id="pracLbl">Practice: ESPN 12/8 field</span></p></div>
