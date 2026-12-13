@@ -378,7 +378,7 @@ html:root[data-ev] .tvbox{background:var(--tv2)}
 .tv .stage>.k{display:none!important}
 .tv .grp-title{display:flex;align-items:center;gap:30px;min-width:0}.tv .grp-title .lot{flex:0 0 auto}.tv .glist{display:grid;grid-template-columns:auto auto;column-gap:22px;row-gap:1px;min-width:0;font:500 16px/1.3 var(--ui)}.tv .glist .gh,.tv .glist .gr{display:contents}.tv .glist .gh span{font:700 9.5px/1.6 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--tvmut)}.tv .glist .gn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tvfg)}.tv .glist .gf{white-space:nowrap;font-weight:700;color:var(--tvfg);font-variant-numeric:tabular-nums}.tv .glist .cw .gn,.tv .glist .cw .gf{color:var(--gold)}.tv .stage.grp .mem{display:none}
 .tv.nobar[data-ev="mm"] .stage{align-content:center;row-gap:8px!important}.tv[data-ev="mm"] .stage .lot:not(.two){font-size:64px;line-height:1.05}.tv[data-ev="mm"] .stage .mem{font-size:19px!important;line-height:1.3!important;min-height:0}.tv[data-ev="mm"] .stage .mem .nick{letter-spacing:.06em}
-.tv .stage.team.psplit{background:linear-gradient(to bottom,transparent calc(100% - 6px),var(--q) calc(100% - 6px)) 0 0/100% 50% no-repeat,linear-gradient(90deg,var(--p) 0,var(--p) calc(var(--le,148px) - 148px),#000 calc(var(--le,148px) + 498px)) 0 0/100% 50% no-repeat,linear-gradient(90deg,var(--p2) 0,var(--p2) calc(var(--le,148px) - 148px),#000 calc(var(--le,148px) + 498px)) 0 100%/100% 50% no-repeat!important}.tv .stage.team.psplit:before{display:none!important}.tv .stage.psplit .pairhdr{margin:-8px 0 -8px -28px!important}.tv .stage.psplit .prow{padding-left:28px}.tv .stage.psplit .prow:first-child{box-shadow:none}.tv .stage.team.psplit:after{display:block!important;left:0;right:0;bottom:0;top:auto;height:6px;background:var(--q2)!important}.tv .stage.psplit .mem{display:none!important}.tv .stage.psplit{grid-template-rows:minmax(0,1fr)!important}.tv .stage .pairhdr{grid-column:1;grid-row:1;align-self:stretch;margin:-8px 0;display:grid;grid-template-rows:1fr 1fr;min-width:0;position:relative;z-index:1}.tv .stage .prow{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;white-space:nowrap}.tv .stage .prow .pl{display:flex;align-items:baseline;gap:16px;min-width:0}.tv .stage .prow .pn{font:700 50px/1 var(--serif);text-transform:uppercase;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.tv .stage .prow .pk{font:700 17px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;opacity:.92;flex:0 0 auto}.tv .stage .prow .pi{font:500 15px/1.1 var(--ui);opacity:.85;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tv .stage.team.psplit{background:linear-gradient(to bottom,transparent calc(100% - 6px),var(--q) calc(100% - 6px)) 0 0/100% 50% no-repeat,linear-gradient(to bottom,transparent calc(50% - 30px),color-mix(in srgb,var(--g) 22%,transparent) calc(50% - 14px),color-mix(in srgb,var(--g) 70%,transparent) calc(50% - 4px),color-mix(in srgb,var(--g) 70%,transparent) calc(50% - 2px),color-mix(in srgb,var(--g) 22%,transparent) calc(50% + 8px),transparent calc(50% + 24px)) 0 0/100% 100% no-repeat,linear-gradient(90deg,var(--p) 0,var(--p) calc(var(--le,148px) - 148px),#000 calc(var(--le,148px) + 498px)) 0 0/100% 50% no-repeat,linear-gradient(90deg,var(--p2) 0,var(--p2) calc(var(--le,148px) - 148px),#000 calc(var(--le,148px) + 498px)) 0 100%/100% 50% no-repeat!important}.tv .stage.team.psplit:before{display:none!important}.tv .stage.psplit .pairhdr{margin:-8px 0 -8px -28px!important}.tv .stage.psplit .prow{padding-left:28px}.tv .stage.psplit .prow:first-child{box-shadow:none}.tv .stage.team.psplit:after{display:block!important;left:0;right:0;bottom:0;top:auto;height:6px;background:var(--q2)!important}.tv .stage.psplit .mem{display:none!important}.tv .stage.psplit{grid-template-rows:minmax(0,1fr)!important}.tv .stage .pairhdr{grid-column:1;grid-row:1;align-self:stretch;margin:-8px 0;display:grid;grid-template-rows:1fr 1fr;min-width:0;position:relative;z-index:1}.tv .stage .prow{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;white-space:nowrap}.tv .stage .prow .pl{display:flex;align-items:baseline;gap:16px;min-width:0}.tv .stage .prow .pn{font:700 50px/1 var(--serif);text-transform:uppercase;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.tv .stage .prow .pk{font:700 17px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;opacity:.92;flex:0 0 auto}.tv .stage .prow .pi{font:500 15px/1.1 var(--ui);opacity:.85;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tv .stage.team.psplit .bid{position:relative;z-index:2}
 .tv .stage .bid small{display:block;margin-bottom:10px}
 .tv .stage .bid .amt{line-height:.9}
@@ -397,6 +397,29 @@ html:root[data-ev] .tvbox{background:var(--tv2)}
 /* equal spacing: logo to school name matches the 28px left edge */
 .tv .stage.team .team-title{gap:28px!important}
 .tv .stage.psplit .prow .team-logo.playin{margin-right:14px}
+
+/* ===== entrance, neon stripe, team-glow sold box (March Madness + NFL) ===== */
+@keyframes osaSweep{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes osaIn{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes osaFade{from{opacity:0}to{opacity:1}}
+@keyframes osaPop{from{transform:scale(.92)}to{transform:none}}
+.tv .stage.team.enter::before{content:"";display:block!important;position:absolute;inset:0;z-index:0;background:#000!important;transform-origin:100% 50%;animation:osaSweep .55s cubic-bezier(.6,0,.2,1) both;pointer-events:none;width:auto!important;height:auto!important}
+.tv .stage.enter .team-logo{animation:osaIn .45s .18s cubic-bezier(.2,.7,.2,1) both}
+.tv .stage.enter .lot,.tv .stage.enter .pn{animation:osaIn .45s .26s cubic-bezier(.2,.7,.2,1) both}
+.tv .stage.enter .mem,.tv .stage.enter .pk,.tv .stage.enter .pi,.tv .stage.enter .blist{animation:osaIn .45s .34s cubic-bezier(.2,.7,.2,1) both}
+.tv .stage.enter .bid{animation:osaFade .4s .4s ease-out both}
+/* neon: the bottom stripe glows in the (bottom) team's secondary color */
+.tv .stage.team[data-tv="fade"]:after{box-shadow:0 0 6px 1px var(--g2),0 0 18px 3px color-mix(in srgb,var(--g2) 70%,transparent),0 -6px 30px 2px color-mix(in srgb,var(--g2) 35%,transparent);z-index:2}
+/* sold: dark box with a glowing outline in the team's secondary color */
+.tv .stage.team .bid.sold{background:#0d1622!important;color:#fff!important;border:2px solid var(--g)!important;box-shadow:0 0 14px 2px color-mix(in srgb,var(--g) 75%,transparent),inset 0 0 18px color-mix(in srgb,var(--g) 30%,transparent)!important;animation:osaPop .35s cubic-bezier(.2,.9,.3,1.3) both}
+.tv .stage.team .bid.sold small{color:var(--g)!important;opacity:1}
+/* play-in pairs: top half glows in the top team's color, bottom half in the bottom team's */
+.tv .stage.team.psplit .bid.sold{border:2px solid transparent!important;background:linear-gradient(#0d1622,#0d1622) padding-box,linear-gradient(to bottom,var(--g) 0 50%,var(--g2) 50% 100%) border-box!important;
+  box-shadow:0 -9px 16px -5px color-mix(in srgb,var(--g) 80%,transparent),0 9px 16px -5px color-mix(in srgb,var(--g2) 80%,transparent),-8px 0 14px -6px color-mix(in srgb,var(--g) 55%,transparent),8px 0 14px -6px color-mix(in srgb,var(--g2) 55%,transparent)!important}
+/* 13-16 bundles have no team colors: white glow */
+.tv[data-ev="mm"] .stage:not(.team) .bid.sold{background:#0d1622!important;color:#fff!important;border:2px solid #fff!important;box-shadow:0 0 14px 2px rgba(255,255,255,.55)!important;animation:osaPop .35s cubic-bezier(.2,.9,.3,1.3) both}
+.tv[data-ev="mm"] .stage:not(.team) .bid.sold small{color:#fff!important;opacity:1}
+@media (prefers-reduced-motion:reduce){.tv .stage.enter::before,.tv .stage.enter *{animation:none!important}.tv .bid.sold{animation:none!important}}
 </style>
 
 <div class="top"><h1>Oak Street <span>Auction Night</span></h1><select id="evsel" class="evtop" aria-label="Auction"><option value="masters">Masters (56 lots)</option><option value="pga">PGA Championship (65 lots)</option><option value="usopen">U.S. Open (65 lots)</option><option value="open">The Open (66 lots)</option><option value="nfl">NFL Playoffs (14 teams)</option><option value="mm">March Madness (52 lots)</option></select><p><a href="/" style="color:inherit;text-decoration:none">Oak Street Auctions</a><br><span id="netSt" class="netst" hidden>Offline · still saving</span><span id="pracLbl">Practice: ESPN 12/8 field</span></p></div>
@@ -625,7 +648,7 @@ function drawTV(n,pot0){const tv=$("#tv");tv.dataset.ev=EK;document.documentElem
     const SW=c=>BLK(c[0])?[c[1],c[0]]:c,C1=SW(TC[0]),C2=TC.length>1?SW(TC[1]):C1;
     const P=C1[0],Q=C1[1],dark=L2(P)>.62;
     const P2=C2[0],Q2=C2[1];
-    tcs=` style="--p:${P};--q:${Q};--p2:${P2};--q2:${Q2};--tfg:${dark?"#111":"#fff"};--tk:${dark?"rgba(0,0,0,.65)":"rgba(255,255,255,.8)"}" data-two="${TC.length>1?1:0}" data-tv="${TVSTYLE}"`}
+    tcs=` style="--p:${P};--q:${Q};--p2:${P2};--q2:${Q2};--g:${BLK(Q)?P:Q};--g2:${BLK(Q2)?P2:Q2};--tfg:${dark?"#111":"#fff"};--tk:${dark?"rgba(0,0,0,.65)":"rgba(255,255,255,.8)"}" data-two="${TC.length>1?1:0}" data-tv="${TVSTYLE}"`}
   const LN=b=>b.split(".")[0].trim(),dupe=b=>BID.filter(x=>LN(x)===LN(b)).length>1;
   const ownc=b=>{const c=A.look[b]||["","#888","#fff"];return`<span class="ow" style="background:${c[1]};color:${c[2]}">${esc(c[0])}</span>`};
   const c4=A.lots.length>66,nm=g=>{if(/^(Group|Field)/.test(g))return g;const w=g.split(" ");return c4?w[0][0]+". "+w.slice(1).join(" "):g};
@@ -675,11 +698,16 @@ function fadeLE(){const st=document.querySelector("#tv .stage.team");if(!st)retu
     const im=[...st.querySelectorAll("img")].filter(i=>i.getBoundingClientRect().width>0);
     if(im.length)st.style.setProperty("--le",Math.round(Math.max(...im.map(i=>(i.getBoundingClientRect().right-sr.left)/z)))+"px");else st.style.removeProperty("--le")};
   set();st.querySelectorAll("img").forEach(i=>{if(!i.complete)i.addEventListener("load",set,{once:true})});setTimeout(set,400)}
+/* entrance: play once each time a new lot comes up (not when the bid changes) */
+let LASTUP=null;
+function enterMark(){const st=document.querySelector("#tv .stage");const n=S.queue[0]||null;
+  if(st&&!S.flash&&n&&n!==LASTUP&&(st.classList.contains("team")||EK==="mm"))st.classList.add("enter");
+  if(!S.flash)LASTUP=n}
 function fitLot(){const l=document.querySelector("#tv .stage .lot");if(!l)return;l.style.fontSize="";const f0=parseFloat(getComputedStyle(l).fontSize);let f=f0;while(f>f0*.7&&l.scrollWidth>l.clientWidth+1){f-=1;l.style.fontSize=f+"px"}}
 function fitMem(){const m=document.querySelector("#tv .stage .mem");if(!m)return;m.style.whiteSpace="nowrap";m.style.fontSize="";
   if(m.scrollWidth<=m.clientWidth)return;let p=100;while(p>62&&m.scrollWidth>m.clientWidth){p-=2;m.style.fontSize=p+"%"}
   if(m.scrollWidth>m.clientWidth){m.style.whiteSpace="";m.style.fontSize=""}}
-{const _dt=drawTV;drawTV=function(){const r=_dt.apply(this,arguments);try{fitBoard()}catch(e){}try{fitDD()}catch(e){}try{fitLot()}catch(e){}try{fadeLE()}catch(e){}try{fitMem()}catch(e){}try{fixHang()}catch(e){}return r}}
+{const _dt=drawTV;drawTV=function(){const r=_dt.apply(this,arguments);try{fitBoard()}catch(e){}try{fitDD()}catch(e){}try{fitLot()}catch(e){}try{enterMark()}catch(e){}try{fadeLE()}catch(e){}try{fitMem()}catch(e){}try{fixHang()}catch(e){}return r}}
 /* letters that hang past the left edge in serif fonts (Caslon's J): indent by the overhang so names line up */
 const HANGC=document.createElement("canvas").getContext("2d");
 function fixHang(){document.querySelectorAll("#cLot, #tv .stage .lot").forEach(el=>{el.style.textIndent="";const t=(el.textContent||"").trim();if(!t)return;
