@@ -33,7 +33,7 @@ main{padding:18px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,
 <body>
 <header>
   <h1>Banner fade tool <span>· drag until it looks right, then send Claude the two numbers</span></h1>
-  <label>Solid team color ends <b id="hv"></b><small>Measured from the right edge of the logo. Negative = inside the logo.</small><input id="h" type="range" min="-120" max="300" step="2"></label>
+  <label>Solid team color ends <b id="hv"></b><small>Measured from the right edge of the logo. −120 = left edge of the logo, −148 = left edge of the banner.</small><input id="h" type="range" min="-148" max="300" step="2"></label>
   <label>Fully black by <b id="bv"></b><small>Measured from the right edge of the logo. The school name starts at about +28; the bid box at about +510; the far right edge at about +780.</small><input id="b" type="range" min="-60" max="820" step="2"></label>
   <div class="side">
     <div class="out" id="out"></div>
