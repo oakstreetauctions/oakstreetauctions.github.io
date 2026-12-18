@@ -4,7 +4,7 @@
   --sign:#00653A;--sign2:#005631;--yellow:#FFC72C;--white:#F7F7F4;--black:#141414;
   --pos:#3FCB7E;--neg:#FF6B6B;--pos-w:#0A6B39;--neg-w:#B3121B;
   --golf:#0b7a50;--mm:#0a7fd0;--nfl:#c8141f;
-  --hw:Overpass,"Highway Gothic","Arial Narrow",Arial,sans-serif;--ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hw:Overpass,"Highway Gothic","Arial Narrow",Arial,sans-serif;--ui:Overpass,"Arial Narrow",Arial,sans-serif;
   color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
