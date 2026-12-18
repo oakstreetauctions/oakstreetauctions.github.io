@@ -58,3 +58,10 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:#fff}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* center sign lettering on the plate (Safari 18.2+, Chrome 133+) */
+@supports (text-box:trim-both cap alphabetic){
+  .blade{display:inline-block;text-box:trim-both cap alphabetic;padding:6px 10px}
+  .plaque{text-box:trim-both cap alphabetic;padding:7px 12px}
+  @media(max-width:820px){.menu a{display:block;text-box:trim-both cap alphabetic;padding:15px 16px}.menu a span{float:right}}
+}

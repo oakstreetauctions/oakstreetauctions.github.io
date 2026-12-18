@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#17191C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/street.css?v=1">
+<link rel="stylesheet" href="/assets/street.css?v=2">
 <style>
 /* hero */
 .hero{padding:54px 0 40px;overflow:hidden}
@@ -99,6 +99,13 @@ h1{margin:0}
 .lb .tot{font:900 19px var(--hw)}
 .lb .more{display:block;width:100%;margin-top:6px;padding:14px;border:0;border-top:2px solid rgba(0,0,0,.1);background:transparent;color:var(--black);font:900 14px var(--hw);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 @media (max-width:600px){.lb .spc{display:none}.lb{padding:10px 12px 6px}.lb td{padding:9px 6px}.lb .who a{font-size:16px;gap:8px}}
+@supports (text-box:trim-both cap alphabetic){
+  .street{display:block;text-align:center;text-box:trim-both cap alphabetic;padding:.22em .42em}
+  .auct{text-box:trim-both cap alphabetic;padding:.22em .7em}
+  .guide .tab{text-box:trim-both cap alphabetic;padding:9px 12px 6px}
+  .nx{text-box:trim-both cap alphabetic;padding:4px 7px}
+  .lb .rk span b{display:block;text-box:trim-both cap alphabetic}
+}
 </style>
 <script src="/summary.js"></script>
 </head>
@@ -174,7 +181,7 @@ function draw(sched){const O=window.OSA,S=O.sites;
     clearInterval(tick);countdown();tick=setInterval(countdown,1000)}
   else{$("next").style.display="none";$("plaque").hidden=true}
   const B=O.board,row=(r,i)=>{const net=r.won-r.paid,cell=k=>r.by[k]==null?'<td class="spc z">—</td>':`<td class="spc ${cl(r.by[k])}">${sg(r.by[k])}</td>`;
-    return`<tr class="${i<3?"p"+(i+1):""}"><td class="rk"><span>${i+1}</span></td><td class="who"><a href="/bidder/?n=${encodeURIComponent(r.n)}">${tag(r.n)}<span class="nm">${esc(r.n)}</span>${r.titles?`<span class="tr">🏆${r.titles>1?"×"+r.titles:""}</span>`:""}</a></td>${cell("golf")}${cell("mm")}${cell("nfl")}<td class="tot ${cl(net)}">${sg(net)}</td></tr>`};
+    return`<tr class="${i<3?"p"+(i+1):""}"><td class="rk"><span><b>${i+1}</b></span></td><td class="who"><a href="/bidder/?n=${encodeURIComponent(r.n)}">${tag(r.n)}<span class="nm">${esc(r.n)}</span>${r.titles?`<span class="tr">🏆${r.titles>1?"×"+r.titles:""}</span>`:""}</a></td>${cell("golf")}${cell("mm")}${cell("nfl")}<td class="tot ${cl(net)}">${sg(net)}</td></tr>`};
   const render=all=>{$("lb").innerHTML=`<table><thead><tr><th></th><th class="l">Bidder</th><th class="spc">Golf</th><th class="spc">MM</th><th class="spc">NFL</th><th>Net</th></tr></thead><tbody>${(all?B:B.slice(0,10)).map(row).join("")}</tbody></table>${B.length>10?`<button class="more" id="lbm">${all?"Show top 10":"Show all "+B.length+" bidders"}</button>`:""}`;
     const m=$("lbm");if(m)m.onclick=()=>render(!all)};
   render(false)}
