@@ -220,6 +220,12 @@ header .evpick{margin-left:12px!important}@media(max-width:600px){header .evpick
 
 /* one font everywhere: road-sign font */
 html body,html body *:not(svg):not(svg *){font-family:Overpass,"Arial Narrow",Arial,sans-serif!important}
+/* center bidder tags (Safari 18.2+) */
+@supports (text-box:trim-both cap alphabetic){
+.tg{display:inline-block!important;align-content:center!important;text-align:center!important;text-box:trim-both cap alphabetic;line-height:1!important;padding-top:0!important;padding-bottom:0!important;vertical-align:middle;text-indent:.03em!important}
+.dt{display:inline-block!important;align-content:center!important;text-align:center!important;text-box:trim-both cap alphabetic;line-height:1!important;padding-top:0!important;padding-bottom:0!important;vertical-align:middle;height:20px;text-indent:0!important}
+.slot b{display:block!important;align-content:center!important;text-align:center!important;text-box:trim-both cap alphabetic;line-height:1!important;padding-top:0!important;padding-bottom:0!important}
+}
 </style><link rel="stylesheet" href="/alltime.css">
 </head>
 <body>
