@@ -243,7 +243,7 @@ function render(){loadLook();const M=$("main");
       <dl><div><dt>Spent</dt><dd>${fm(s.paid)}</dd></div><div><dt>Won</dt><dd>${fm(s.won)}</dd></div><div><dt>Auctions</dt><dd>${s.evs.size} of ${held}</dd></div><div><dt>Titles</dt><dd>${s.titles.length||"—"}</dd></div></dl>
       <a href="${SPU[k]}">Open ${SPN[k]} →</a></div>`}).join("");
   const since=Math.min(...mine.map(r=>r.e.y));
-  M.innerHTML=`<a class="back" href="/#leaderboard">← Oak Street leaderboard</a>
+  M.innerHTML=`<a class="back" href="/bidder/">← All bidders</a>
   <div class="card hero">${tag(NAME)}<div class="who"><h2>${esc(NAME)}</h2><p>Bidding since <b>${since}</b> · ${spAct.map(k=>SPN[k]).join(", ")} · <b>${ordn(rk)}</b> of ${RK.length} all-time</p></div><button class="share" id="share">Share profile</button></div>
   <div class="card nums">
     <div><strong class="${cl(T.net)}">${sg(T.net)}</strong><small>Career net</small></div>
