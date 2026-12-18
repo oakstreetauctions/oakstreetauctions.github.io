@@ -235,5 +235,13 @@ async function refreshLive(){const ks=["golf","mm","nfl"],got={};let tagger=null
 try{const c=JSON.parse(localStorage.getItem("osa-summary")||"null");if(c&&c.d&&c.d.board)window.OSA=c.d}catch(e){}
 fetch("/schedule.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>null).then(j=>{window.SCHED_DATA=j;draw(j);setTimeout(refreshLive,400)});
 </script>
+<script>/* same-size bidder tags: 3-letter tags get smaller text to fit the 2-letter width */
+(()=>{const SEL='.tag,.tg,.dt,.slot b';let q=0;
+ const fix=()=>{q=0;document.querySelectorAll(SEL).forEach(e=>{const t=e.textContent.trim();if(t.length!==3||!/^[A-Z0-9]+$/.test(t))return;if(e.dataset.t3===t)return;
+   if(!e.dataset.fs)e.dataset.fs=parseFloat(getComputedStyle(e).fontSize);e.dataset.t3=t;
+   e.style.fontSize=(e.dataset.fs*0.8).toFixed(2)+'px';e.style.letterSpacing='0';e.style.textIndent='0';e.style.paddingLeft=e.style.paddingRight='2px'})};
+ const go=()=>{if(!q){q=1;requestAnimationFrame(fix)}};
+ if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go);
+ new MutationObserver(go).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 </body>
 </html>
