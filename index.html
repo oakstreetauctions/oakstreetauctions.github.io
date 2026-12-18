@@ -48,7 +48,7 @@ h1{margin:0}
 /* speed-limit stats */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 .limit{min-width:0;background:var(--white);color:var(--black);border-radius:10px;padding:12px 8px 8px;text-align:center;box-shadow:inset 0 0 0 3px var(--white),inset 0 0 0 5.5px var(--black),0 10px 24px -12px rgba(0,0,0,.8)}
-.limit span{display:block;font:900 12px/1.1 var(--hw);letter-spacing:.12em;text-transform:uppercase}
+.limit span{display:flex;align-items:center;justify-content:center;min-height:2.2em;font:900 12px/1.1 var(--hw);letter-spacing:.12em;text-transform:uppercase}
 .limit b{display:block;font:900 clamp(20px,2.6vw,30px)/1.05 var(--hw);white-space:nowrap;margin-top:6px;font-variant-numeric:tabular-nums}
 @media (max-width:420px){.limit b{font-size:19px}.stats{gap:10px}}
 .roadw{margin-top:34px}
@@ -163,7 +163,7 @@ const ARW='<svg class="arrow" viewBox="0 0 44 44" fill="#fff" aria-hidden="true"
 function draw(sched){const O=window.OSA,S=O.sites;
   const y0=Math.min(...Object.values(S).map(s=>s.y0));$("since").textContent=y0;
   const tot=Object.values(S).reduce((a,s)=>a+s.auctions,0),pots=Object.values(S).reduce((a,s)=>a+s.pots,0);
-  $("stats").innerHTML=`<div class="limit"><span>All-time<br>pots</span><b data-n="${pots}" data-f="$">${fm(pots)}</b></div><div class="limit"><span>Auctions<br>held</span><b data-n="${tot}">${tot}</b></div><div class="limit"><span>Bidders<br>so far</span><b data-n="${O.board.length}">${O.board.length}</b></div>`;
+  $("stats").innerHTML=`<div class="limit"><span>All-time<br>pots</span><b data-n="${pots}" data-f="$">${fm(pots)}</b></div><div class="limit"><span>Auctions<br>held</span><b data-n="${tot}">${tot}</b></div><div class="limit"><span>Bidders</span><b data-n="${O.board.length}">${O.board.length}</b></div>`;
   countUp();
   $("sports").innerHTML=["golf","mm","nfl"].map((k,i)=>{const s=S[k],p=SP[k],owners=(s.last.owner||"").split(" & ").filter(Boolean);
     return`<a class="sg guide" href="${p.url}"><span class="tab">EXIT ${i+1}</span><h3>${p.n}</h3><div class="sub">${p.sub}</div>
