@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#17191C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/street.css?v=2">
+<link rel="stylesheet" href="/assets/street.css?v=4">
 <style>
 /* hero */
 .hero{padding:54px 0 40px;overflow:hidden}
@@ -158,6 +158,7 @@ function etStart(ds){const [y,m,d]=ds.split("-").map(Number);
   return new Date(`${ds}T18:30:00${dst?"-04:00":"-05:00"}`)}
 const dayOf=ds=>new Date(ds+"T12:00:00");
 
+const shortEv=n=>String(n||"").replace(/(\d{4} )?(The )?Open Championship/,(m,y)=>(y||"")+"The Open");
 let NX=null,tick=null;
 const ARW='<svg class="arrow" viewBox="0 0 44 44" fill="#fff" aria-hidden="true"><path d="M8 19h18V9l14 13-14 13V25H8z"/></svg>';
 function draw(sched){const O=window.OSA,S=O.sites;
@@ -168,13 +169,13 @@ function draw(sched){const O=window.OSA,S=O.sites;
   $("sports").innerHTML=["golf","mm","nfl"].map((k,i)=>{const s=S[k],p=SP[k],owners=(s.last.owner||"").split(" & ").filter(Boolean);
     return`<a class="sg guide" href="${p.url}"><span class="tab">EXIT ${i+1}</span><h3>${p.n}</h3><div class="sub">${p.sub}</div>
     <div class="meta"><span><b>${s.auctions}</b> auctions</span><span><b>${fm(s.pots)}</b> in pots</span></div>
-    <div class="row"><div class="champ">${owners.map(tag).join("")}<div><small>Latest champion</small><p>${esc(s.last.champ)} · ${esc(s.last.ev)}</p></div></div>${ARW}</div></a>`}).join("");
+    <div class="row"><div class="champ">${owners.map(tag).join("")}<div><small>Latest champion</small><p>${esc(s.last.champ)} · ${esc(shortEv(s.last.ev))}</p></div></div>${ARW}</div></a>`}).join("");
   const now=new Date(),today=new Date();today.setHours(0,0,0,0);
   const ev=(sched&&sched.auctions||[]).map(a=>Object.assign({},a,{day:dayOf(a.date),start:etStart(a.date)})).sort((a,b)=>a.day-b.day);
   $("season").textContent=sched?sched.season+" season":"";
   NX=ev.find(a=>a.start.getTime()+4*36e5>now.getTime());
   $("cal").innerHTML=ev.length?`<div class="hd"><span>Auction</span><span>Date</span><span>Days</span></div>`+ev.map(a=>{const p=SP[a.sport],past=a.start.getTime()+4*36e5<now.getTime(),isN=a===NX,dd=Math.floor((a.day-today)/864e5);
-    return`<a class="mrow${past?" past":""}${a.tbd?" tbd":""}" href="${esc((!past&&a.preview)||a.site||p.url)}"><span class="nm"><b>${esc(a.name)}</b>${isN?'<i class="nx">Next</i>':""}<small>${a.tbd?"Tentative · ":""}${esc(a.detail||"")}</small></span><span class="d">${a.day.toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><span class="n">${past?"Done":dd<=0?"Today":dd}</span></a>`}).join(""):'<p class="note">The next season’s calendar is coming soon.</p>';
+    return`<a class="mrow${past?" past":""}${a.tbd?" tbd":""}" href="${esc((!past&&a.preview)||a.site||p.url)}"><span class="nm"><b>${esc(shortEv(a.name))}</b>${isN?'<i class="nx">Next</i>':""}<small>${a.tbd?"Tentative · ":""}${esc(a.detail||"")}</small></span><span class="d">${a.day.toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><span class="n">${past?"Done":dd<=0?"Today":dd}</span></a>`}).join(""):'<p class="note">The next season’s calendar is coming soon.</p>';
   if(NX){const p=SP[NX.sport];$("next").href=NX.preview||NX.site||p.url;
     $("next").innerHTML=`<div class="top">Next auction</div><div class="ev">${esc(NX.name)}</div><div class="when">${NX.start.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})} · ${NX.start.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}</div><div class="cd" id="cd"></div>`;
     $("plaque").href=$("next").href;$("plaque").hidden=false;
