@@ -9,7 +9,7 @@
 <meta property="og:title" content="Oak Street Auctions">
 <meta property="og:description" content="Calcutta auctions for the golf majors, March Madness and the NFL playoffs.">
 <meta property="og:url" content="https://oakstreetauctions.github.io/">
-<meta property="og:image" content="https://oakstreetauctions.github.io/assets/og/oak-street-share.png?v=2">
+<meta property="og:image" content="https://oakstreetauctions.github.io/assets/og/oak-street-share.png?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -72,7 +72,7 @@ h1{margin:0}
 .cal{padding:20px 26px 14px}
 .cal .hd,.mrow{display:grid;grid-template-columns:minmax(0,1fr) 92px 70px;gap:16px}
 .cal .hd{font:800 12px var(--hw);letter-spacing:.2em;text-transform:uppercase;opacity:.8;padding-bottom:6px}
-.cal .hd span:not(:first-child),.mrow .d,.mrow .n{text-align:right}
+.cal .hd span:last-child,.mrow .n{text-align:right}.cal .hd span:nth-child(2),.mrow .d{text-align:center}
 .mrow{align-items:baseline;padding:10px 0;border-top:1px solid rgba(255,255,255,.2);font:800 clamp(18px,2.3vw,23px)/1.15 var(--hw)}
 .mrow .nm small{display:block;font:600 13.5px/1.35 var(--ui);opacity:.78;margin-top:3px}
 .mrow .d{font-size:.82em;opacity:.9;white-space:nowrap}
@@ -112,7 +112,7 @@ h1{margin:0}
 
 <section class="hero"><div class="wrap">
   <h1 class="post" aria-label="Oak Street Auctions">
-    <span class="sg street" aria-hidden="true"><i class="bolt l"></i>Oak<small><span>EST</span><span id="est">2021</span></small>St<i class="bolt r"></i></span>
+    <span class="sg street" aria-hidden="true"><i class="bolt l"></i>Oak St<i class="bolt r"></i></span>
     <span class="wsign auct" aria-hidden="true">Auctions</span>
   </h1>
   <div>
@@ -154,7 +154,7 @@ const dayOf=ds=>new Date(ds+"T12:00:00");
 let NX=null,tick=null;
 const ARW='<svg class="arrow" viewBox="0 0 44 44" fill="#fff" aria-hidden="true"><path d="M8 19h18V9l14 13-14 13V25H8z"/></svg>';
 function draw(sched){const O=window.OSA,S=O.sites;
-  const y0=Math.min(...Object.values(S).map(s=>s.y0));$("since").textContent=y0;$("est").textContent=y0;
+  const y0=Math.min(...Object.values(S).map(s=>s.y0));$("since").textContent=y0;
   const tot=Object.values(S).reduce((a,s)=>a+s.auctions,0),pots=Object.values(S).reduce((a,s)=>a+s.pots,0);
   $("stats").innerHTML=`<div class="limit"><span>All-time<br>pots</span><b data-n="${pots}" data-f="$">${fm(pots)}</b></div><div class="limit"><span>Auctions<br>held</span><b data-n="${tot}">${tot}</b></div><div class="limit"><span>Bidders<br>so far</span><b data-n="${O.board.length}">${O.board.length}</b></div>`;
   countUp();

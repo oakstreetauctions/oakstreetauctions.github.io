@@ -8,7 +8,7 @@
 <meta name="description" content="Every Oak Street Auctions purchase for one bidder: golf majors, March Madness and the NFL playoffs.">
 <meta property="og:title" content="Bidder profiles · Oak Street Auctions">
 <meta property="og:description" content="Every Oak Street purchase, title and payout for each bidder.">
-<meta property="og:image" content="https://oakstreetauctions.github.io/assets/og/oak-street-share.png?v=2">
+<meta property="og:image" content="https://oakstreetauctions.github.io/assets/og/oak-street-share.png?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17191C">
@@ -313,7 +313,7 @@ function nice(v){const p=Math.pow(10,Math.floor(Math.log10(Math.max(v,1)))),f=v/
 
 /* ---------- picker (no name, or unknown name) ---------- */
 function picker(M){document.title="Bidders · Oak Street Auctions";const RK=ranks();
-  M.innerHTML=`<a class="back" href="/#leaderboard">← Oak Street leaderboard</a>${NAME?`<p class="note" style="margin:0 2px 10px">No bidder named “${esc(NAME)}” yet.</p>`:""}
+  M.innerHTML=`<a class="back" href="/">← Oak Street home</a>${NAME?`<p class="note" style="margin:0 2px 10px">No bidder named “${esc(NAME)}” yet.</p>`:""}
   <div class="sec" style="margin-top:8px"><h2>Bidder profiles</h2><span>${RK.length} bidders</span></div>
   <div class="pk">${RK.map(b=>`<a class="card" href="${plink(b.n)}">${tag(b.n)}<span class="nm">${esc(b.n)}</span><em class="${cl(b.net)}">${sg(b.net)}</em></a>`).join("")}</div>`}
 
