@@ -4,41 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bidder profile · Oak Street Auctions</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=3"><link rel="shortcut icon" href="/favicon.ico?v=3"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=4"><link rel="shortcut icon" href="/favicon.ico?v=4"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <meta name="description" content="Every Oak Street Auctions purchase for one bidder: golf majors, March Madness and the NFL playoffs.">
 <meta property="og:title" content="Bidder profiles · Oak Street Auctions">
 <meta property="og:description" content="Every Oak Street purchase, title and payout for each bidder.">
-<meta property="og:image" content="https://oakstreetauctions.github.io/assets/og/oak-street-share.png">
+<meta property="og:image" content="https://oakstreetauctions.github.io/assets/og/oak-street-share.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0A0F1A">
+<meta name="theme-color" content="#17191C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/street.css?v=1">
 <style>
-:root{--bg:#0A0F1A;--bg1:#0E1524;--card:#111A2B;--fg:#F3F5F8;--mut:#9AA5B6;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--row:rgba(255,255,255,.035);--green:#FFB020;--deep:#FFB020;--gold:#FFB020;--ac:#FFB020;--ac2:#FF8A3D;--glow:rgba(255,176,32,.18);--pos:#3DD68C;--neg:#FF6B6B;--grid:rgba(255,255,255,.07);
-  --shadow:none;--serif:Archivo,"Arial Narrow",Inter,sans-serif;--disp:Archivo,"Arial Narrow",Inter,sans-serif;--ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--bg:#17191C;--bg1:#1F2226;--card:#1F2226;--fg:#F1F2F3;--mut:#A1A7AE;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--row:rgba(255,255,255,.04);--green:#FFC72C;--deep:#FFC72C;--gold:#FFC72C;--ac:#FFC72C;--ac2:#FFC72C;--glow:rgba(255,199,44,.18);--pos:#3FCB7E;--neg:#FF6B6B;--grid:rgba(255,255,255,.07);
+  --shadow:0 10px 28px -14px rgba(0,0,0,.7);--serif:Overpass,"Arial Narrow",Arial,sans-serif;--disp:Overpass,"Arial Narrow",Arial,sans-serif;--ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   --golf:#0b7a50;--mm:#0a7fd0;--nfl:#c8141f;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.45 var(--ui);-webkit-font-smoothing:antialiased;font-variant-ligatures:no-common-ligatures;font-feature-settings:"liga" 0,"dlig" 0}
+body{margin:0;background-color:var(--bg);color:var(--fg);font:400 15px/1.45 var(--ui);-webkit-font-smoothing:antialiased;font-variant-ligatures:no-common-ligatures;font-feature-settings:"liga" 0,"dlig" 0}
 a{color:inherit}
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
-.brand{display:flex;align-items:center;gap:11px;font:800 14px var(--disp);letter-spacing:.16em;text-transform:uppercase;margin-right:auto;white-space:nowrap}
-.mark{min-width:32px;height:32px;padding:0 7px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#14100a;font:900 13px var(--disp);letter-spacing:.02em;box-shadow:0 4px 18px -4px var(--glow)}
-.links{display:flex;gap:24px}
-.links a{color:var(--mut);font-weight:600;font-size:14px;transition:color .15s}
-.links a:hover{color:var(--fg)}
-.burger{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:10px;background:transparent;color:var(--fg);cursor:pointer;place-items:center}
-.burger svg{width:20px;height:20px}
-.menu{display:none}
-@media(max-width:820px){.links{display:none}.burger{display:grid}
-  .menu{display:block;position:fixed;inset:calc(64px + env(safe-area-inset-top,0px)) 0 auto 0;z-index:19;background:var(--bg1);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
-  .menu.open{transform:none;opacity:1;pointer-events:auto}
-  .menu a{display:flex;align-items:center;gap:12px;padding:16px max(20px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);font:700 17px var(--disp);letter-spacing:.02em}
-  .menu a i{width:10px;height:10px;border-radius:3px;background:var(--c,var(--ac))}}
-
 main{max-width:980px;margin:16px auto 0;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .back{display:inline-block;margin:4px 2px 12px;font:600 13px var(--ui);color:var(--green);text-decoration:none}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:40px 2px 14px;flex-wrap:wrap}
@@ -157,6 +141,18 @@ footer b{font:400 italic 16px var(--serif);color:var(--fg)}footer nav{display:fl
 .tbl summary,.sp a,.back,.morep{color:var(--ac)}
 .sel{background:var(--card);color:var(--fg)}
 footer b{font:800 15px var(--disp);letter-spacing:.12em;text-transform:uppercase;font-style:normal}
+
+/* road-sign look */
+.hero{position:relative;background:#00653A!important;color:#fff;border:0!important;border-radius:14px!important;box-shadow:inset 0 0 0 5px #00653A,inset 0 0 0 8px #fff,0 14px 30px -14px rgba(0,0,0,.8)!important}
+@media(max-width:560px){.hero h2{font-size:30px!important}}
+.hero h2{font:900 40px/1.02 var(--disp)!important;text-transform:none!important;letter-spacing:.005em!important}
+.hero,.hero *{--mut:rgba(255,255,255,.8);--line:rgba(255,255,255,.22);--fg:#fff}
+.sec h2{font:900 28px/1 var(--disp)!important;text-transform:uppercase;letter-spacing:.02em!important}
+.nums strong,.sp .net,.h strong{font-family:var(--disp)!important;font-weight:900!important}
+.card{border-radius:14px}
+.back{font:800 14px var(--disp);letter-spacing:.06em;text-transform:uppercase}
+footer b{font:800 15px var(--disp)!important;letter-spacing:.12em}
+.wrap{max-width:980px}
 </style>
 <script src="/summary.js"></script>
 <script src="x.js"></script>
@@ -164,11 +160,11 @@ footer b{font:800 15px var(--disp);letter-spacing:.12em;text-transform:uppercase
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><span class="mark">OSA</span>Oak Street Auctions</a>
+  <a class="brand" href="/" aria-label="Oak Street Auctions home"><span class="blade">Oak St</span><b>Auctions</b></a>
   <nav class="links" aria-label="Main"><a href="/majors/">Golf</a><a href="/march-madness/">March Madness</a><a href="/nfl/">NFL Playoffs</a><a href="/bidder/">Bidders</a></nav>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
-<nav class="menu" id="menu" aria-label="Main"><a href="/majors/" style="--c:var(--golf)"><i></i>Golf</a><a href="/march-madness/" style="--c:var(--mm)"><i></i>March Madness</a><a href="/nfl/" style="--c:var(--nfl)"><i></i>NFL Playoffs</a><a href="/bidder/"><i></i>Bidders</a></nav>
+<nav class="menu" id="menu" aria-label="Main"><a href="/majors/">Golf <span>→</span></a><a href="/march-madness/">March Madness <span>→</span></a><a href="/nfl/">NFL Playoffs <span>→</span></a><a href="/bidder/">Bidders <span>→</span></a></nav>
 <main id="main"></main>
 <footer><b>Oak Street Auctions</b><nav><a href="/">Home</a><a href="/majors/">Golf</a><a href="/march-madness/">March Madness</a><a href="/nfl/">NFL Playoffs</a></nav></footer>
 <script>
