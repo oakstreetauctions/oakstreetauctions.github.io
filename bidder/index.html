@@ -340,7 +340,8 @@ function rerender(){const y=scrollY;render();scrollTo(0,y)}
 
 let raw=window.OSAP;try{const c=JSON.parse(localStorage.getItem("osa-profiles")||"null");if(c&&c.R&&c.R.length&&(!raw||c.t>=raw.t))raw=c}catch(e){}
 DATA=Object.assign(prep(raw),{raw});render();
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if($("cw"))rerender()},200)});
+/* redraw only when the width changes (rotation), not when Safari's address bar shows or hides while scrolling */
+let rz,lastW=innerWidth;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth===lastW)return;lastW=innerWidth;if($("cw"))rerender()},200)});
 setTimeout(refresh,600);
 </script>
 <script>/* same-size bidder tags: 3-letter tags get smaller text to fit the 2-letter width */
