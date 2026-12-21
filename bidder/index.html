@@ -227,7 +227,9 @@ function render(){loadLook();const M=$("main");
   // seasons
   const byY={};mine.forEach(r=>{const v=byY[r.e.y]||(byY[r.e.y]={paid:0,won:0,sp:{}});v.paid+=r.paid;v.won+=r.won;v.sp[r.e.sp]=(v.sp[r.e.sp]||0)+r.net});
   const ys=[];for(let y=yrs[0];y<=yrs[yrs.length-1];y++)ys.push(y);
-  const seasons=ys.map(y=>({y,net:byY[y]?Math.round(byY[y].won)-Math.round(byY[y].paid):null,sp:byY[y]?byY[y].sp:{}}));
+  const seasons=ys.map(y=>({y,net:byY[y]?Math.round(byY[y].won)-Math.round(byY[y].paid):null,sp:byY[y]?byY[y].sp:{},
+    /* career to date, rounded the same way as the career total at the top and each site's all-time standings */
+    run:netOf(mine.filter(r=>r.e.y<=y))}));
   const played=seasons.filter(s=>s.net!==null),best=played.slice().sort((a,b)=>b.net-a.net)[0];
   // highlights
   const by=(f)=>mine.slice().sort(f)[0];
@@ -266,7 +268,7 @@ function render(){loadLook();const M=$("main");
   <div class="sec"><h2>Highlights</h2></div><div class="hl">${H.join("")}</div>
   <div class="sec"><h2>Year by year</h2><span>Net each season · career total</span></div>
   <div class="card ch"><div class="lg"><span><i></i>Season up</span><span><i class="n"></i>Season down</span><span><i class="l"></i>Career total</span></div><div class="cw" id="cw"></div>
-   <details class="tbl"><summary>Show as a table</summary><table><thead><tr><th>Season</th>${ORD.filter(k=>spAct.includes(k)).map(k=>`<th>${SPS[k]}</th>`).join("")}<th>Net</th><th>Career</th></tr></thead><tbody>${(()=>{let run=0;return seasons.map(s=>{run+=s.net||0;return`<tr><td>${s.y}</td>${ORD.filter(k=>spAct.includes(k)).map(k=>`<td class="${cl(s.sp[k]||0)}">${s.sp[k]!=null?sg(s.sp[k]):"—"}</td>`).join("")}<td class="${cl(s.net||0)}">${s.net==null?"—":sg(s.net)}</td><td class="${cl(run)}">${sg(run)}</td></tr>`}).join("")})()}</tbody></table></details></div>
+   <details class="tbl"><summary>Show as a table</summary><table><thead><tr><th>Season</th>${ORD.filter(k=>spAct.includes(k)).map(k=>`<th>${SPS[k]}</th>`).join("")}<th>Net</th><th>Career</th></tr></thead><tbody>${(()=>{let run=0;return seasons.map(s=>{run=s.run;return`<tr><td>${s.y}</td>${ORD.filter(k=>spAct.includes(k)).map(k=>`<td class="${cl(s.sp[k]||0)}">${s.sp[k]!=null?sg(s.sp[k]):"—"}</td>`).join("")}<td class="${cl(s.net||0)}">${s.net==null?"—":sg(s.net)}</td><td class="${cl(run)}">${sg(run)}</td></tr>`}).join("")})()}</tbody></table></details></div>
   <div class="sec"><h2>Every purchase</h2><span id="pcount"></span></div>
   <div class="flt"><div class="chips" id="spf">${["all",...spAct].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${ST.sp===k}">${k==="all"?"All":SPN[k]}</button>`).join("")}</div>
    <span class="sp2"></span>
@@ -302,7 +304,7 @@ function purchases(mine){let rs=mine.filter(r=>(ST.sp==="all"||r.e.sp===ST.sp)&&
 /* ---------- chart: season net bars + career line ---------- */
 function chart(seasons){const box=$("cw");if(!box)return;
   const W=Math.max(320,box.clientWidth||900),Hh=W<520?220:260,pl=W<520?46:58,pr=12,pt=14,pb=28;
-  let run=0;const pts=seasons.map(s=>(run+=s.net||0,Object.assign({},s,{run})));
+  const pts=seasons.map(s=>Object.assign({},s));
   const vals=pts.flatMap(p=>[p.net||0,p.run,0]);let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo)hi=lo+100;
   const step=nice((hi-lo)/4);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
   const y=v=>pt+(hi-v)/(hi-lo)*(Hh-pt-pb),bw=(W-pl-pr)/pts.length,x=i=>pl+bw*i+bw/2,barW=Math.min(46,bw*.5);
