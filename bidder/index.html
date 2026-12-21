@@ -161,6 +161,10 @@ html body,html body *:not(svg):not(svg *){font-family:Overpass,"Arial Narrow",Ar
 @supports (text-box:trim-both cap alphabetic){
 .tag{display:inline-block!important;align-content:center!important;text-align:center!important;text-box:trim-both cap alphabetic;line-height:1!important;padding-top:0!important;padding-bottom:0!important;vertical-align:middle;text-indent:.04em!important}
 }
+/* year-by-year table fits phones */
+details.tbl{max-width:100%;overflow-x:auto}
+details.tbl td,details.tbl th{white-space:nowrap}
+@media(max-width:560px){details.tbl table{font-size:13px}details.tbl th,details.tbl td{padding-left:4px!important;padding-right:4px!important}details.tbl th{letter-spacing:.04em!important;font-size:11px!important}details.tbl th:first-child,details.tbl td:first-child{padding-left:0!important}}
 </style>
 <script src="/summary.js"></script>
 <script src="x.js"></script>
@@ -182,7 +186,7 @@ $("menu").addEventListener("click",e=>{if(e.target.closest("a"))$("menu").classL
 
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fm=n=>"$"+Math.round(Math.abs(n)).toLocaleString(),sg=n=>{n=Math.round(n);return(n<0?"−":n>0?"+":"")+fm(n)},cl=n=>Math.round(n)>0?"pos":Math.round(n)<0?"neg":"";
-const SPN={golf:"Golf",mm:"March Madness",nfl:"NFL Playoffs"},SPU={golf:"/majors/",mm:"/march-madness/",nfl:"/nfl/"},SPC={golf:"var(--golf)",mm:"var(--mm)",nfl:"var(--nfl)"};
+const SPN={golf:"Golf",mm:"March Madness",nfl:"NFL Playoffs"},SPS={golf:"Golf",mm:"NCAA",nfl:"NFL"},SPU={golf:"/majors/",mm:"/march-madness/",nfl:"/nfl/"},SPC={golf:"var(--golf)",mm:"var(--mm)",nfl:"var(--nfl)"};
 const ORD=["golf","mm","nfl"];
 const PHONE=()=>matchMedia("(max-width:560px)").matches;
 let DATA=null,LOOK={},ST={sp:"all",yr:"all",sort:"new",all:false};
@@ -262,7 +266,7 @@ function render(){loadLook();const M=$("main");
   <div class="sec"><h2>Highlights</h2></div><div class="hl">${H.join("")}</div>
   <div class="sec"><h2>Year by year</h2><span>Net each season · career total</span></div>
   <div class="card ch"><div class="lg"><span><i></i>Season up</span><span><i class="n"></i>Season down</span><span><i class="l"></i>Career total</span></div><div class="cw" id="cw"></div>
-   <details class="tbl"><summary>Show as a table</summary><table><thead><tr><th>Season</th>${ORD.filter(k=>spAct.includes(k)).map(k=>`<th>${SPN[k]}</th>`).join("")}<th>Net</th><th>Career</th></tr></thead><tbody>${(()=>{let run=0;return seasons.map(s=>{run+=s.net||0;return`<tr><td>${s.y}</td>${ORD.filter(k=>spAct.includes(k)).map(k=>`<td class="${cl(s.sp[k]||0)}">${s.sp[k]!=null?sg(s.sp[k]):"—"}</td>`).join("")}<td class="${cl(s.net||0)}">${s.net==null?"—":sg(s.net)}</td><td class="${cl(run)}">${sg(run)}</td></tr>`}).join("")})()}</tbody></table></details></div>
+   <details class="tbl"><summary>Show as a table</summary><table><thead><tr><th>Season</th>${ORD.filter(k=>spAct.includes(k)).map(k=>`<th>${SPS[k]}</th>`).join("")}<th>Net</th><th>Career</th></tr></thead><tbody>${(()=>{let run=0;return seasons.map(s=>{run+=s.net||0;return`<tr><td>${s.y}</td>${ORD.filter(k=>spAct.includes(k)).map(k=>`<td class="${cl(s.sp[k]||0)}">${s.sp[k]!=null?sg(s.sp[k]):"—"}</td>`).join("")}<td class="${cl(s.net||0)}">${s.net==null?"—":sg(s.net)}</td><td class="${cl(run)}">${sg(run)}</td></tr>`}).join("")})()}</tbody></table></details></div>
   <div class="sec"><h2>Every purchase</h2><span id="pcount"></span></div>
   <div class="flt"><div class="chips" id="spf">${["all",...spAct].map(k=>`<button class="chip" data-k="${k}" aria-pressed="${ST.sp===k}">${k==="all"?"All":SPN[k]}</button>`).join("")}</div>
    <span class="sp2"></span>
@@ -313,7 +317,7 @@ function chart(seasons){const box=$("cw");if(!box)return;
   box.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Net by season and career total">${g}${bars}${line}${xl}${hits}</svg><div class="tip" id="tip" hidden></div>`;
   const tip=$("tip"),svg=box.querySelector("svg");
   const show=i=>{const p=pts[i];const sx=svg.getBoundingClientRect().width/W;
-    tip.innerHTML=`<b>${p.y}</b>${p.net===null?`<div><span>No auctions</span></div>`:ORD.filter(k=>p.sp[k]!=null).map(k=>`<div><span>${SPN[k]}</span><strong class="${cl(p.sp[k])}">${sg(p.sp[k])}</strong></div>`).join("")+`<div><span>Season</span><strong class="${cl(p.net)}">${sg(p.net)}</strong></div>`}<div><span>Career</span><strong class="${cl(p.run)}">${sg(p.run)}</strong></div>`;
+    tip.innerHTML=`<b>${p.y}</b>${p.net===null?`<div><span>No auctions</span></div>`:ORD.filter(k=>p.sp[k]!=null).map(k=>`<div><span>${SPS[k]}</span><strong class="${cl(p.sp[k])}">${sg(p.sp[k])}</strong></div>`).join("")+`<div><span>Season</span><strong class="${cl(p.net)}">${sg(p.net)}</strong></div>`}<div><span>Career</span><strong class="${cl(p.run)}">${sg(p.run)}</strong></div>`;
     tip.hidden=false;let left=x(i)*sx;const half=85;left=Math.max(half,Math.min(box.clientWidth-half,left));tip.style.left=left+"px";tip.style.top=(Math.min(y(p.run),y(p.net||0),y(0))*sx)+"px"};
   svg.querySelectorAll("rect[data-i]").forEach(r=>{r.addEventListener("mouseenter",()=>show(+r.dataset.i));r.addEventListener("click",()=>show(+r.dataset.i))});
   svg.addEventListener("mouseleave",()=>tip.hidden=true)}
