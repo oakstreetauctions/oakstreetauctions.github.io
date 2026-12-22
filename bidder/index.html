@@ -165,6 +165,11 @@ html body,html body *:not(svg):not(svg *){font-family:Overpass,"Arial Narrow",Ar
 details.tbl{max-width:100%;overflow-x:auto}
 details.tbl td,details.tbl th{white-space:nowrap}
 @media(max-width:560px){details.tbl table{font-size:13px}details.tbl th,details.tbl td{padding-left:4px!important;padding-right:4px!important}details.tbl th{letter-spacing:.04em!important;font-size:11px!important}details.tbl th:first-child,details.tbl td:first-child{padding-left:0!important}}
+/* every purchase: lots, paid, won, net */
+.pl .ev td:first-child>span.pw{display:none}@media(max-width:560px){.pl .ev td:first-child>span.pw{display:block;margin-top:3px}}
+.sec #pcount{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.sec #pcount b{font-weight:800;color:var(--fg)}.sec #pcount b.pos{color:var(--pos)}.sec #pcount b.neg{color:var(--neg)}
+@media(max-width:560px){.sec:has(#pcount){flex-wrap:wrap}.sec #pcount{flex-basis:100%;justify-content:space-between;gap:4px 8px;letter-spacing:.02em}}
 </style>
 <script src="/summary.js"></script>
 <script src="x.js"></script>
@@ -214,6 +219,7 @@ function detail(r){const d=r.det,s=r.e.sp;
 const evShort=e=>e.name;
 
 /* ---------- profile ---------- */
+function totOf(rows,k){const g={};rows.forEach(r=>g[r.e.sp]=(g[r.e.sp]||0)+r[k]);return Object.values(g).reduce((t,v)=>t+Math.round(v),0)}
 function netOf(rows){const g={};rows.forEach(r=>{const v=g[r.e.sp]||(g[r.e.sp]=[0,0]);v[0]+=r.paid;v[1]+=r.won});return Object.values(g).reduce((t,v)=>t+Math.round(v[1])-Math.round(v[0]),0)}
 function stats(rows){const o={paid:0,won:0,n:rows.length,titles:rows.filter(r=>r.champ),evs:new Set()};rows.forEach(r=>{o.paid+=r.paid;o.won+=r.won;o.evs.add(r.e.id)});o.net=netOf(rows);o.roi=o.paid?o.won/o.paid-1:0;return o}
 function ranks(){const B={};DATA.R.forEach(r=>{const b=B[r.own]||(B[r.own]={n:r.own,paid:0,won:0});b.paid+=r.paid;b.won+=r.won});
@@ -256,8 +262,8 @@ function render(){loadLook();const M=$("main");
   <div class="card hero">${tag(NAME)}<div class="who"><h2>${esc(NAME)}</h2><p>Bidding since <b>${since}</b> · ${spAct.map(k=>SPN[k]).join(", ")} · <b>${ordn(rk)}</b> of ${RK.length} all-time</p></div><button class="share" id="share">Share profile</button></div>
   <div class="card nums">
     <div><strong class="${cl(T.net)}">${sg(T.net)}</strong><small>Career net</small></div>
-    <div><strong>${fm(T.paid)}</strong><small>Spent</small></div>
-    <div><strong>${fm(T.won)}</strong><small>Won</small></div>
+    <div><strong>${fm(totOf(mine,"paid"))}</strong><small>Spent</small></div>
+    <div><strong>${fm(totOf(mine,"won"))}</strong><small>Won</small></div>
     <div><strong class="${cl(T.roi*100)}">${(T.roi>=0?"+":"−")+Math.abs(Math.round(T.roi*100))}%</strong><small>Return</small></div>
     <div><strong>${T.titles.length}</strong><small>Titles</small></div>
     <div><strong>${T.evs.size}</strong><small>Auctions</small><em>of ${allEv.filter(e=>e.y>=since).length} since ${since}</em></div>
@@ -286,16 +292,17 @@ function render(){loadLook();const M=$("main");
     try{await navigator.clipboard.writeText(url);b.textContent="Link copied"}catch(e){b.textContent=url}setTimeout(()=>b.textContent="Share profile",2500)};
 }
 function purchases(mine){let rs=mine.filter(r=>(ST.sp==="all"||r.e.sp===ST.sp)&&(ST.yr==="all"||String(r.e.y)===String(ST.yr)));
-  const paid=rs.reduce((a,r)=>a+r.paid,0),won=rs.reduce((a,r)=>a+r.won,0);
-  $("pcount").innerHTML=`${rs.length} lot${rs.length===1?"":"s"} · <span class="${cl(netOf(rs))}">${sg(netOf(rs))}</span>`;
+  /* rounded per sport like netOf, so won − paid always equals the net shown */
+  const paid=totOf(rs,"paid"),won=totOf(rs,"won");
+  $("pcount").innerHTML=`<span>${rs.length} lot${rs.length===1?"":"s"}</span><span>Paid <b>${fm(paid)}</b></span><span>Won <b>${fm(won)}</b></span><span>Net <b class="${cl(won-paid)}">${sg(won-paid)}</b></span>`;
   const row=r=>`<tr><td><span class="lot">${esc(r.lot)}${r.champ?'<span class="cup" title="Champion">🏆</span>':""}</span><span class="d">${detail(r)}</span><span class="pw">${fm(r.paid)} → ${fm(r.won)}</span></td><td class="hm">${fm(r.paid)}</td><td class="hm">${fm(r.won)}</td><td class="nt ${cl(r.net)}">${sg(r.net)}</td></tr>`;
   const head=`<colgroup><col><col class="m"><col class="m"><col class="n"></colgroup><thead><tr><th>Lot</th><th class="hm">Paid</th><th class="hm">Won</th><th>Net</th></tr></thead>`;
   let body="",LIM=ST.all?1e9:(ST.sort==="new"?8:40),more=false;
   if(!rs.length)body=`<tr class="empty"><td colspan="${PHONE()?2:4}">No purchases for this filter.</td></tr>`;
   else if(ST.sort==="new"){const G={};rs.forEach(r=>(G[r.e.id]=G[r.e.id]||[]).push(r));
     const evs=Object.keys(G).map(id=>DATA.E[id]).sort((a,b)=>b.key-a.key);more=evs.length>LIM;
-    body=evs.slice(0,LIM).map(e=>{const g=G[e.id].sort((a,b)=>b.paid-a.paid),n=Math.round(g.reduce((a,r)=>a+r.won,0))-Math.round(g.reduce((a,r)=>a+r.paid,0));
-      return`<tr class="ev" style="--c:${SPC[e.sp]}"><td colspan="${PHONE()?1:3}"><span><i></i>${esc(e.name)}<small>${g.length} lot${g.length===1?"":"s"} · ${fm(e.pot)} pot</small></span></td><td class="${cl(n)}">${sg(n)}</td></tr>`+g.map(row).join("")}).join("")}
+    body=evs.slice(0,LIM).map(e=>{const g=G[e.id].sort((a,b)=>b.paid-a.paid),ep=totOf(g,"paid"),ew=totOf(g,"won"),n=ew-ep;
+      return`<tr class="ev" style="--c:${SPC[e.sp]}"><td><span><i></i>${esc(e.name)}<small>${g.length} lot${g.length===1?"":"s"} · ${fm(e.pot)} pot</small></span><span class="pw">Paid ${fm(ep)} → Won ${fm(ew)}</span></td><td class="hm">${fm(ep)}</td><td class="hm">${fm(ew)}</td><td class="${cl(n)}">${sg(n)}</td></tr>`+g.map(row).join("")}).join("")}
   else{const f={best:(a,b)=>b.net-a.net,worst:(a,b)=>a.net-b.net,paid:(a,b)=>b.paid-a.paid}[ST.sort];const s=rs.slice().sort(f);more=s.length>LIM;
     body=s.slice(0,LIM).map(r=>row(r).replace('<span class="d">',`<span class="d">${esc(r.e.name)} · `)).join("")}
   $("pl").innerHTML=`<table>${head}<tbody>${body}</tbody></table>${more?`<button class="morep" id="morep">Show all</button>`:""}`;
